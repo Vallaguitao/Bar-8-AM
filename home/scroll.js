@@ -17,7 +17,9 @@ function tick(now) {
   const dt = Math.min(50, now - last);
   last = now;
   const gap = window.scrollY - y;
-  y = Math.abs(gap) < 0.3 ? window.scrollY : y + gap * (1 - Math.exp(-dt / 90));
+  // Follow the scroll softly, but go straight there after a far jump instead of replaying everything in between.
+  const direct = still || Math.abs(gap) < 0.3 || Math.abs(gap) > window.innerHeight * 1.5;
+  y = direct ? window.scrollY : y + gap * (1 - Math.exp(-dt / 90));
   for (const job of jobs) job(y);
   raf = y === window.scrollY ? 0 : requestAnimationFrame(tick);
 }
@@ -33,7 +35,13 @@ function measure() {
   wake();
 }
 
-const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+export const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+
+// For anything else that follows the scroll: layout() measures, draw(position) paints.
+export function follow(layout, draw) {
+  layouts.push(layout);
+  jobs.push(draw);
+}
 
 // Runs draw(progress) from 0 to 1 while a tall section scrolls past its pinned stage.
 export function scene(section, draw) {
@@ -117,11 +125,12 @@ function reveal() {
 }
 
 export function start() {
-  if (still) return;
-  root.classList.add('motion');
-  drift();
-  goldLine();
-  reveal();
+  if (!still) {
+    root.classList.add('motion');
+    drift();
+    goldLine();
+    reveal();
+  }
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);

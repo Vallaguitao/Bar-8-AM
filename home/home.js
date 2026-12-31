@@ -1,13 +1,13 @@
 // The Serve: the bartender photo pours, then the scene turns into a 3D drink that opens up layer by layer.
 import { scene as pin, captions, start, still, ease, span, clamp } from './scroll.js';
 import { photoCamera } from './photo-camera.js';
+import { goldRoute } from './nav.js';
 
 const section = document.querySelector('.story');
 const stage = section.querySelector('.stage');
 const photo = stage.querySelector('.photo');
 const shade = stage.querySelector('.shade');
 const canvas = stage.querySelector('canvas');
-const progressBar = stage.querySelector('.progress');
 
 const PHOTO_END = 0.3; // the part of the story told by the photo
 
@@ -51,9 +51,9 @@ if (!still) {
     photo.style.visibility = toGlass === 1 ? 'hidden' : 'visible';
     shade.style.opacity = ((0.55 - 0.33 * ease(clamp(p * 14))) * (1 - toGlass)).toFixed(3);
     canvas.style.opacity = glass ? ease(span(p, 0.262, 0.31)).toFixed(3) : '0';
-    progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
     speak(p);
     glass?.(p, box);
   });
 }
+goldRoute(document.querySelector('.route'));
 start();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Bar 8 AM - Premium cocktails, mocktails, wines, and beers in Ōmiya, Japan">
     <meta name="keywords" content="bar, cocktails, mocktails, wines, beers, Ōmiya, Japan">
     <meta name="theme-color" content="#0b0a08">
@@ -16,9 +16,15 @@
 </head>
 <body>
     <a href="about-en.html" class="badge"><img src="images/Bar_8_AM.jpg" alt="About Bar 8 AM" width="150" height="150"></a>
-    <a href="#menu" class="skip">Skip to the menu</a>
+    <nav class="route" aria-label="On this page">
+        <span class="route-line"><span class="route-fill"></span></span>
+        <a href="#story"><span>Story</span></a>
+        <a href="#best-sellers"><span>Best Sellers</span></a>
+        <a href="#menu"><span>Menu</span></a>
+        <a href="#find-us"><span>Find Us</span></a>
+    </nav>
 
-    <section class="story">
+    <section class="story" id="story">
         <div class="stage">
             <img class="photo" src="home/img/bartender.webp" alt="A bartender straining a cocktail into a coupe glass" width="1333" height="2000" fetchpriority="high">
             <div class="shade"></div>
@@ -54,12 +60,11 @@
                 <p class="quote">Every drink tells a story.</p>
                 <p>Akira, owner of Bar 8 AM</p>
             </div>
-            <div class="progress"></div>
         </div>
     </section>
 
     <main>
-        <section class="sellers">
+        <section class="sellers" id="best-sellers">
             <h2 class="section-heading">Best Sellers</h2>
             <div class="pour-track">
                 <div class="gold-line"></div>
@@ -120,7 +125,7 @@
             </nav>
         </section>
 
-        <section class="find">
+        <section class="find" id="find-us">
             <img class="map" src="images/Where.png" alt="Street map from Ōmiya Station East Exit to Bar 8 AM" width="397" height="492" loading="lazy">
             <div>
                 <h2 class="section-heading">Find us</h2>
