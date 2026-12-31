@@ -95,11 +95,9 @@ const copper = () => new ShaderMaterial({
     void main() {
       vec3 view = normalize(cameraPosition - vPos);
       vec3 n = normalize(vNormalW);
-      float inside = dot(n, view) < 0.0 ? 0.35 : 1.0;
-      if (inside < 1.0) n = -n;
-      float facing = dot(n, view);
+      float facing = abs(dot(n, view));
       vec3 light = studio(reflect(-view, n)) * 1.05 + vec3(0.10) + vec3(0.22) * facing;
-      gl_FragColor = vec4(vec3(1.0, 0.56, 0.33) * light * inside, 1.0);
+      gl_FragColor = vec4(vec3(1.0, 0.56, 0.33) * light, 1.0);
     }`,
 });
 

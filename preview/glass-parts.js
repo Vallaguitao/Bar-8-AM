@@ -1,7 +1,7 @@
 // Building blocks for the 3D glass, shared by glass.js and combined.js.
 import {
   Points, LatheGeometry, BufferGeometry, BufferAttribute, Vector2, ShaderMaterial, CanvasTexture,
-  SRGBColorSpace, DoubleSide, CustomBlending, AddEquation, OneFactor, ZeroFactor,
+  SRGBColorSpace, DoubleSide, CustomBlending, AddEquation, OneFactor,
 } from './vendor/three.min.js';
 
 // A bowl described by its inner radius at each height. Preview B is a wide coupe, the combined page a rounder one.
@@ -69,6 +69,14 @@ export const studio = `
     return c;
   }`;
 
+// Light needs matching opacity. Some browsers throw away colour that is brighter than its opacity,
+// which made the whole glass disappear on those screens.
+const glow = `
+  vec4 glow(vec3 light) {
+    light = clamp(light, 0.0, 1.0);
+    return vec4(light, max(light.r, max(light.g, light.b)));
+  }`;
+
 // Adds light on top of whatever is behind it, like real clear glass. Works over the page's own text too.
 export const glassMaterial = (side, gain) => new ShaderMaterial({
   side,
@@ -78,11 +86,11 @@ export const glassMaterial = (side, gain) => new ShaderMaterial({
   blendEquation: AddEquation,
   blendSrc: OneFactor,
   blendDst: OneFactor,
-  blendSrcAlpha: ZeroFactor,
+  blendSrcAlpha: OneFactor,
   blendDstAlpha: OneFactor,
   uniforms: { uGain: { value: gain } },
   vertexShader,
-  fragmentShader: `${studio}
+  fragmentShader: `${studio}${glow}
     uniform float uGain;
     void main() {
       vec3 view = normalize(cameraPosition - vPos);
@@ -91,7 +99,7 @@ export const glassMaterial = (side, gain) => new ShaderMaterial({
       float edge = pow(1.0 - dot(n, view), 2.6);
       vec3 light = studio(reflect(-view, n)) * (0.16 + 0.84 * edge);
       light += vec3(0.95, 0.80, 0.48) * edge * 0.42;
-      gl_FragColor = vec4(light * uGain, 0.0);
+      gl_FragColor = glow(light * uGain);
     }`,
 });
 
@@ -174,7 +182,7 @@ export function dust(count, time) {
     blending: CustomBlending,
     blendSrc: OneFactor,
     blendDst: OneFactor,
-    blendSrcAlpha: ZeroFactor,
+    blendSrcAlpha: OneFactor,
     blendDstAlpha: OneFactor,
     uniforms: { uTime: time, uScale: { value: 1 } },
     vertexShader: `
@@ -191,10 +199,11 @@ export function dust(count, time) {
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
+      ${glow}
       varying float vGlow;
       void main() {
         float d = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
-        gl_FragColor = vec4(vec3(0.95, 0.72, 0.28) * d * d * vGlow, 0.0);
+        gl_FragColor = glow(vec3(0.95, 0.72, 0.28) * d * d * vGlow);
       }`,
   }));
 }
