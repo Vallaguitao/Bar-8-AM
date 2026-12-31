@@ -2,7 +2,6 @@
   {
     "id": "cocktail-gin-and-tonic",
     "category": "cocktails",
-    "image": "images/menu/gin-and-tonic.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "ロング",
@@ -33,7 +32,6 @@
   {
     "id": "cocktail-gin-buck",
     "category": "cocktails",
-    "image": "images/menu/gin-buck.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "ロング",
@@ -65,7 +63,6 @@
   {
     "id": "cocktail-gimlet",
     "category": "cocktails",
-    "image": "images/menu/gimlet.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -96,7 +93,6 @@
   {
     "id": "cocktail-white-lady",
     "category": "cocktails",
-    "image": "images/menu/white-lady.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -128,7 +124,6 @@
   {
     "id": "cocktail-martini",
     "category": "cocktails",
-    "image": "images/menu/martini.jpg",
     "price": "¥1,600",
     "size": {
       "ja": "カクテルグラス",
@@ -160,7 +155,6 @@
   {
     "id": "cocktail-salty-dog",
     "category": "cocktails",
-    "image": "images/menu/salty-dog.webp",
     "price": "¥1,100",
     "size": {
       "ja": "グラス",
@@ -192,7 +186,6 @@
   {
     "id": "cocktail-screwdriver",
     "category": "cocktails",
-    "image": "images/menu/screwdriver.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "グラス",
@@ -224,7 +217,6 @@
   {
     "id": "cocktail-kamikaze",
     "category": "cocktails",
-    "image": "images/menu/kamikaze.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -255,7 +247,6 @@
   {
     "id": "cocktail-balalaika",
     "category": "cocktails",
-    "image": "images/menu/balalaika.webp",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -287,7 +278,6 @@
   {
     "id": "cocktail-yukiguni",
     "category": "cocktails",
-    "image": "images/menu/yukiguni.jpg",
     "price": "¥1,600",
     "size": {
       "ja": "カクテルグラス",
@@ -320,7 +310,6 @@
   {
     "id": "cocktail-cuba-libre",
     "category": "cocktails",
-    "image": "images/menu/cuba-libre.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "ロング",
@@ -352,7 +341,6 @@
   {
     "id": "cocktail-daiquiri",
     "category": "cocktails",
-    "image": "images/menu/daiquiri.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -383,7 +371,6 @@
   {
     "id": "cocktail-mojito",
     "category": "cocktails",
-    "image": "images/menu/mojito.jpg",
     "price": "¥1,500",
     "size": {
       "ja": "ロング",
@@ -415,7 +402,6 @@
   {
     "id": "cocktail-xyz",
     "category": "cocktails",
-    "image": "images/menu/xyz.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -447,7 +433,6 @@
   {
     "id": "cocktail-pina-colada",
     "category": "cocktails",
-    "image": "images/menu/pina-colada.png",
     "price": "¥1,600",
     "size": {
       "ja": "ロング",
@@ -478,7 +463,6 @@
   {
     "id": "cocktail-tequila-buck",
     "category": "cocktails",
-    "image": "images/menu/tequila-buck.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "ロング",
@@ -509,7 +493,6 @@
   {
     "id": "cocktail-tequila-sunrise",
     "category": "cocktails",
-    "image": "images/menu/tequila-sunrise.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "ロング",
@@ -541,7 +524,6 @@
   {
     "id": "cocktail-margarita",
     "category": "cocktails",
-    "image": "images/menu/margarita.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -573,7 +555,6 @@
   {
     "id": "cocktail-matador",
     "category": "cocktails",
-    "image": "images/menu/matador.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "グラス",
@@ -605,7 +586,6 @@
   {
     "id": "cocktail-el-diablo",
     "category": "cocktails",
-    "image": "images/menu/el-diablo.webp",
     "price": "¥1,300",
     "size": {
       "ja": "ロング",
@@ -638,7 +618,6 @@
   {
     "id": "cocktail-godfather",
     "category": "cocktails",
-    "image": "images/menu/godfather.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "ロック",
@@ -669,7 +648,6 @@
   {
     "id": "cocktail-rusty-nail",
     "category": "cocktails",
-    "image": "images/menu/rusty-nail.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "ロック",
@@ -700,7 +678,6 @@
   {
     "id": "cocktail-old-fashioned",
     "category": "cocktails",
-    "image": "images/menu/old-fashioned.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "ロック",
@@ -732,7 +709,6 @@
   {
     "id": "cocktail-manhattan",
     "category": "cocktails",
-    "image": "images/menu/manhattan.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -764,7 +740,6 @@
   {
     "id": "cocktail-sidecar",
     "category": "cocktails",
-    "image": "images/menu/sidecar.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "カクテルグラス",
@@ -795,7 +770,6 @@
   {
     "id": "cocktail-american-lemonade",
     "category": "cocktails",
-    "image": "images/menu/american-lemonade.jpg",
     "price": "¥1,500",
     "size": {
       "ja": "ロング",
@@ -827,7 +801,6 @@
   {
     "id": "cocktail-wine-cooler",
     "category": "cocktails",
-    "image": "images/menu/wine-cooler.webp",
     "price": "¥1,300",
     "size": {
       "ja": "ロング",
@@ -859,7 +832,6 @@
   {
     "id": "cocktail-spritzer",
     "category": "cocktails",
-    "image": "images/menu/spritzer.png",
     "price": "¥1,300",
     "size": {
       "ja": "ロング",
@@ -891,7 +863,6 @@
   {
     "id": "cocktail-kitty",
     "category": "cocktails",
-    "image": "images/menu/kitty.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "ロング",
@@ -923,7 +894,6 @@
   {
     "id": "cocktail-kir",
     "category": "cocktails",
-    "image": "images/menu/kir.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "グラス",
@@ -955,7 +925,6 @@
   {
     "id": "non-alcoholic-cinderella",
     "category": "mocktails",
-    "image": "images/menu/cinderella.jpg",
     "price": "¥900",
     "size": {
       "ja": "グラス",
@@ -987,7 +956,6 @@
   {
     "id": "non-alcoholic-shirley-temple",
     "category": "mocktails",
-    "image": "images/menu/shirley-temple.jpg",
     "price": "¥900",
     "size": {
       "ja": "ロング",
@@ -1018,7 +986,6 @@
   {
     "id": "non-alcoholic-sunset-peach",
     "category": "mocktails",
-    "image": "images/menu/sunset-peach.jpg",
     "price": "¥900",
     "size": {
       "ja": "ロング",
@@ -1050,7 +1017,6 @@
   {
     "id": "non-alcoholic-virgin-sea-breeze",
     "category": "mocktails",
-    "image": "images/menu/virgin-sea-breeze.jpg",
     "price": "¥900",
     "size": {
       "ja": "ロング",
@@ -1082,7 +1048,6 @@
   {
     "id": "non-alcoholic-virgin-passion",
     "category": "mocktails",
-    "image": "images/menu/virgin-passion.jpg",
     "price": "¥900",
     "size": {
       "ja": "ロング",
@@ -1114,7 +1079,6 @@
   {
     "id": "soft-drink-orange",
     "category": "mocktails",
-    "image": "images/menu/orange-juice.jpg",
     "price": "¥500",
     "size": {
       "ja": "グラス",
@@ -1146,7 +1110,6 @@
   {
     "id": "soft-drink-pineapple",
     "category": "mocktails",
-    "image": "images/menu/pineapple-juice.jpg",
     "price": "¥500",
     "size": {
       "ja": "グラス",
@@ -1178,7 +1141,6 @@
   {
     "id": "soft-drink-cranberry",
     "category": "mocktails",
-    "image": "images/menu/cranberry-juice.jpg",
     "price": "¥500",
     "size": {
       "ja": "グラス",
@@ -1209,7 +1171,6 @@
   {
     "id": "soft-drink-grapefruit",
     "category": "mocktails",
-    "image": "images/menu/grapefruit-juice.jpg",
     "price": "¥500",
     "size": {
       "ja": "グラス",
@@ -1241,7 +1202,6 @@
   {
     "id": "soft-drink-coca-cola",
     "category": "mocktails",
-    "image": "images/menu/coca-cola.jpg",
     "price": "¥600",
     "size": {
       "ja": "グラス",
@@ -1272,7 +1232,6 @@
   {
     "id": "soft-drink-ginger-ale",
     "category": "mocktails",
-    "image": "images/menu/ginger-ale.jpg",
     "price": "¥600",
     "size": {
       "ja": "グラス",
@@ -1302,7 +1261,6 @@
   {
     "id": "soft-drink-soda-water",
     "category": "mocktails",
-    "image": "images/menu/soda-water.jpg",
     "price": "¥600",
     "size": {
       "ja": "グラス",
@@ -1333,7 +1291,6 @@
   {
     "id": "whisky-ardbeg-10",
     "category": "whisky",
-    "image": "images/menu/ardbeg-10-years.jpg",
     "price": "¥1,500",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1365,7 +1322,6 @@
   {
     "id": "whisky-laphroaig-10",
     "category": "whisky",
-    "image": "images/menu/laphroaig-10-years.jpg",
     "price": "¥1,500",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1397,7 +1353,6 @@
   {
     "id": "whisky-lagavulin-16",
     "category": "whisky",
-    "image": "images/menu/lagavulin-16-years.jpg",
     "price": "¥1,900",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1429,7 +1384,6 @@
   {
     "id": "whisky-bowmore-12",
     "category": "whisky",
-    "image": "images/menu/bowmore-12-years.jpg",
     "price": "¥1,500",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1460,7 +1414,6 @@
   {
     "id": "whisky-macallan-12",
     "category": "whisky",
-    "image": "images/menu/the-macallan-12-years.png",
     "price": "¥1,900",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1494,7 +1447,6 @@
   {
     "id": "whisky-glenmorangie",
     "category": "whisky",
-    "image": "images/menu/glenmorangie.webp",
     "price": "¥1,500",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1526,7 +1478,6 @@
   {
     "id": "whisky-dewars",
     "category": "whisky",
-    "image": "images/menu/dewars.png",
     "price": "¥900",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1557,7 +1508,6 @@
   {
     "id": "whisky-canadian-club",
     "category": "whisky",
-    "image": "images/menu/canadian-club.jpg",
     "price": "¥900",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1589,7 +1539,6 @@
   {
     "id": "whisky-chivas-mizunara-12",
     "category": "whisky",
-    "image": "images/menu/chivas-mizunara-12-years.jpg",
     "price": "¥1,300",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1621,7 +1570,6 @@
   {
     "id": "whisky-makers-mark",
     "category": "whisky",
-    "image": "images/menu/makers-mark.png",
     "price": "¥1,000",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1653,7 +1601,6 @@
   {
     "id": "whisky-iw-harper-gold",
     "category": "whisky",
-    "image": "images/menu/iw-harper-gold.jpg",
     "price": "¥1,000",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1685,7 +1632,6 @@
   {
     "id": "whisky-obscured-bourbon-1",
     "category": "whisky",
-    "image": "images/menu/obscured-bourbon-1.jpg",
     "price": "¥1,000",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1716,7 +1662,6 @@
   {
     "id": "whisky-obscured-bourbon-2",
     "category": "whisky",
-    "image": "images/menu/obscured-bourbon-2.jpg",
     "price": "¥1,600",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1747,7 +1692,6 @@
   {
     "id": "whisky-hakushu-single-malt-nv",
     "category": "whisky",
-    "image": "images/menu/hakushu-single-malt-nv.jpg",
     "price": "¥1,500",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1779,7 +1723,6 @@
   {
     "id": "whisky-hakushu-12",
     "category": "whisky",
-    "image": "images/menu/hakushu-12-years.png",
     "price": "¥1,800",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1812,7 +1755,6 @@
   {
     "id": "whisky-yamazaki-single-malt-nv",
     "category": "whisky",
-    "image": "images/menu/yamazaki-single-malt-nv.webp",
     "price": "¥1,500",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1844,7 +1786,6 @@
   {
     "id": "whisky-yamazaki-12",
     "category": "whisky",
-    "image": "images/menu/yamazaki-12-years.webp",
     "price": "¥1,800",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1877,7 +1818,6 @@
   {
     "id": "whisky-hibiki",
     "category": "whisky",
-    "image": "images/menu/hibiki.png",
     "price": "¥1,800",
     "size": {
       "ja": "シングル/ダブル/ロック",
@@ -1910,7 +1850,6 @@
   {
     "id": "beer-premium-malts-draft",
     "category": "beers",
-    "image": "images/menu/premium-malts-draft.jpg",
     "price": "¥900",
     "size": {
       "ja": "タンブラー",
@@ -1941,7 +1880,6 @@
   {
     "id": "beer-corona",
     "category": "beers",
-    "image": "images/menu/corona.jpg",
     "price": "¥1,000",
     "size": {
       "ja": "ボトル",
@@ -1972,7 +1910,6 @@
   {
     "id": "beer-heineken",
     "category": "beers",
-    "image": "images/menu/heineken.jpg",
     "price": "¥1,000",
     "size": {
       "ja": "ボトル",
@@ -2002,7 +1939,6 @@
   {
     "id": "beer-san-miguel-light",
     "category": "beers",
-    "image": "images/menu/san-miguel-light.jpg",
     "price": "¥1,000",
     "size": {
       "ja": "ボトル",
@@ -2032,7 +1968,6 @@
   {
     "id": "beer-asahi-super-dry",
     "category": "beers",
-    "image": "images/menu/asahi-super-dry.jpg",
     "price": "¥1,000",
     "size": {
       "ja": "ボトル",
@@ -2063,7 +1998,6 @@
   {
     "id": "wine-red-bottle",
     "category": "wines",
-    "image": "images/menu/red-wine-bottle.jpg",
     "price": "¥7,000",
     "size": {
       "ja": "ボトル",
@@ -2094,7 +2028,6 @@
   {
     "id": "wine-red-glass",
     "category": "wines",
-    "image": "images/menu/red-wine-glass.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "グラス",
@@ -2124,7 +2057,6 @@
   {
     "id": "wine-white-bottle",
     "category": "wines",
-    "image": "images/menu/white-wine-bottle.jpg",
     "price": "¥7,000",
     "size": {
       "ja": "ボトル",
@@ -2155,7 +2087,6 @@
   {
     "id": "wine-white-glass",
     "category": "wines",
-    "image": "images/menu/white-wine-glass.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "グラス",
@@ -2185,7 +2116,6 @@
   {
     "id": "champagne-moet-and-chandon",
     "category": "champagne",
-    "image": "images/menu/moet-and-chandon.png",
     "price": "¥21,000",
     "size": {
       "ja": "ボトル",
@@ -2217,7 +2147,6 @@
   {
     "id": "champagne-veuve-yellow",
     "category": "champagne",
-    "image": "images/menu/veuve-yellow.png",
     "price": "¥26,000",
     "size": {
       "ja": "ボトル",
@@ -2248,7 +2177,6 @@
   {
     "id": "champagne-veuve-white",
     "category": "champagne",
-    "image": "images/menu/veuve-white.jpg",
     "price": "¥70,000",
     "size": {
       "ja": "ボトル",
@@ -2280,7 +2208,6 @@
   {
     "id": "champagne-krug",
     "category": "champagne",
-    "image": "images/menu/krug.jpg",
     "price": "¥95,000",
     "size": {
       "ja": "ボトル",
@@ -2313,7 +2240,6 @@
   {
     "id": "champagne-belle-epoque",
     "category": "champagne",
-    "image": "images/menu/belle-epoque.png",
     "price": "¥90,000",
     "size": {
       "ja": "ボトル",
@@ -2345,7 +2271,6 @@
   {
     "id": "champagne-dom-perignon",
     "category": "champagne",
-    "image": "images/menu/dom-perignon.jpg",
     "price": "¥75,000",
     "size": {
       "ja": "ボトル",
@@ -2377,7 +2302,6 @@
   {
     "id": "champagne-armand-gold",
     "category": "champagne",
-    "image": "images/menu/armand-gold.webp",
     "price": "¥220,000",
     "size": {
       "ja": "ボトル",
@@ -2409,7 +2333,6 @@
   {
     "id": "champagne-dom-perignon-p2",
     "category": "champagne",
-    "image": "images/menu/dom-perignon-p2.png",
     "price": "¥260,000",
     "size": {
       "ja": "ボトル",
@@ -2442,7 +2365,6 @@
   {
     "id": "food-raw-ham",
     "category": "food",
-    "image": "images/menu/raw-ham.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "一皿",
@@ -2473,7 +2395,6 @@
   {
     "id": "food-cheese-platter",
     "category": "food",
-    "image": "images/menu/cheese-platter.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "盛り合わせ",
@@ -2504,7 +2425,6 @@
   {
     "id": "food-dried-fruit",
     "category": "food",
-    "image": "images/menu/dried-fruit.jpg",
     "price": "¥1,100",
     "size": {
       "ja": "一皿",
@@ -2535,7 +2455,6 @@
   {
     "id": "food-chefs-choice",
     "category": "food",
-    "image": "images/menu/chefs-choice.jpg",
     "price": "ASK",
     "size": {
       "ja": "おまかせ",
