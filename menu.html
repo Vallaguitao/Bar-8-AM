@@ -4,23 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Bar 8 AM menu - cocktails, mocktails, whisky, beer, wine, champagne and food in Ōmiya, Japan">
+    <meta name="description" content="Bar 8 AM menu - cocktails, mocktails, whisky, beer, wine, champagne and food in Ōmiya, Japan. 大宮のバー Bar 8 AM のメニュー。カクテル、ウイスキー、ビール、ワイン、シャンパン、フード。">
     <meta name="theme-color" content="#0b0a08">
-    <title>Bar 8 AM - Menu</title>
+    <title>Bar 8 AM - Menu | メニュー</title>
     <link rel="icon" type="image/jpeg" href="images/Bar_8_AM.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@600&family=Satisfy&display=swap">
     <link rel="stylesheet" href="home/home.css">
     <link rel="stylesheet" href="menu/menu.css">
-    <script>
-        // Runs before the list draws, so the wrong language or the small photos never flash.
-        document.documentElement.classList.add('spotlit');
-        let language;
-        try { language = localStorage.getItem('menu-language'); } catch { /* storage is blocked */ }
-        if (language !== 'en' && language !== 'ja') language = navigator.language.startsWith('ja') ? 'ja' : 'en';
-        document.documentElement.lang = language;
-    </script>
+    <script src="home/language.js"></script>
+    <script>document.documentElement.classList.add('spotlit'); // before the list draws, so the small photos never flash</script>
     <script type="module" src="menu/menu.js"></script>
 </head>
 <body>
@@ -30,7 +24,7 @@
             <button type="button" value="en" lang="en">EN</button>
             <button type="button" value="ja" lang="ja">日本語</button>
         </div>
-        <a href="about-en.html" class="badge"><img src="images/Bar_8_AM.jpg" alt="About Bar 8 AM" width="150" height="150"></a>
+        <a href="about.html" class="badge"><img src="images/Bar_8_AM.jpg" alt="About Bar 8 AM" data-ja="Bar 8 AM について" width="150" height="150"></a>
     </header>
 
     <div class="room">
@@ -927,7 +921,7 @@
             </section>
         </main>
 
-        <nav class="route" aria-label="Menu">
+        <nav class="route" aria-label="Menu" data-ja="メニュー">
             <span class="route-line"><span class="route-fill"></span></span>
             <a href="#cocktails"><span><span class="en" lang="en">Cocktails</span><span class="jp" lang="ja">カクテル</span></span></a>
             <a href="#mocktails"><span><span class="en" lang="en">Mocktails</span><span class="jp" lang="ja">ノンアルコール</span></span></a>

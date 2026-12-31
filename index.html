@@ -3,105 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Bar 8 AM - Premium cocktails, mocktails, wines, and beers in Ōmiya, Japan">
-    <meta name="keywords" content="bar, cocktails, mocktails, wines, beers, Ōmiya, Japan">
+    <meta name="description" content="Mixology bar in Ōmiya, Saitama, near Ōmiya Station East Exit. Cocktails, mocktails, whisky, beer, wine, champagne and food. 大宮駅東口のミクソロジーバー。カクテル、ウイスキー、ビール、ワイン、シャンパン、フード。">
+    <!-- What LINE, Facebook and other apps show when this page is shared -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bar 8 AM">
+    <meta property="og:url" content="https://vallaguitao.github.io/Bar-8-AM/">
+    <meta property="og:title" content="Bar 8 AM | Mixology bar in Ōmiya 大宮のバー">
+    <meta property="og:description" content="Mixology bar in Ōmiya, Saitama, near Ōmiya Station East Exit. Cocktails, mocktails, whisky, beer, wine, champagne and food. 大宮駅東口のミクソロジーバー。カクテル、ウイスキー、ビール、ワイン、シャンパン、フード。">
     <meta name="theme-color" content="#0b0a08">
-    <title>Bar 8 AM - Home</title>
+    <title>Bar 8 AM | Mixology bar in Ōmiya 大宮のバー</title>
     <link rel="icon" type="image/jpeg" href="images/Bar_8_AM.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@600&family=Satisfy&display=swap">
     <link rel="stylesheet" href="home/home.css">
+    <script src="home/language.js"></script>
     <script type="module" src="home/home.js"></script>
 </head>
 <body>
-    <a href="about-en.html" class="badge"><img src="images/Bar_8_AM.jpg" alt="About Bar 8 AM" width="150" height="150"></a>
+    <div class="switch" role="group" aria-label="Language / 言語">
+        <button type="button" value="en" lang="en">EN</button>
+        <button type="button" value="ja" lang="ja">日本語</button>
+    </div>
+    <a href="about.html" class="badge"><img src="images/Bar_8_AM.jpg" alt="About Bar 8 AM" data-ja="Bar 8 AM について" width="150" height="150"></a>
 
     <section class="story" id="story">
         <div class="stage">
-            <img class="photo" src="home/img/bartender.webp" alt="A bartender straining a cocktail into a coupe glass" width="1333" height="2000" fetchpriority="high">
+            <img class="photo" src="home/img/bartender.webp" alt="A bartender straining a cocktail into a coupe glass" data-ja="カクテルをグラスに注ぐバーテンダー" width="1333" height="2000" fetchpriority="high">
             <div class="shade"></div>
             <div class="edges"></div>
             <div class="glow"></div>
             <div class="caption opening" data-in="0" data-out="0.065">
                 <h1 class="title">Bar 8 AM</h1>
-                <p>Ōmiya Station, East Exit</p>
-                <p class="scroll-cue">Scroll to pour</p>
+                <p><span class="en" lang="en">Ōmiya Station, East Exit</span><span class="jp" lang="ja">大宮駅 東口</span></p>
+                <p class="scroll-cue"><span class="en" lang="en">Scroll to pour</span><span class="jp" lang="ja">スクロールして注ぐ</span></p>
             </div>
             <div class="caption" data-in="0.08" data-out="0.155">
-                <p class="line">First, the shake.</p>
+                <p class="line"><span class="en" lang="en">First, the shake.</span><span class="jp" lang="ja">まずは、シェイク。</span></p>
             </div>
             <div class="caption" data-in="0.165" data-out="0.245">
-                <p class="line">Then, the pour.</p>
+                <p class="line"><span class="en" lang="en">Then, the pour.</span><span class="jp" lang="ja">そして、注ぐ。</span></p>
             </div>
             <div class="caption behind" data-in="0.86" data-out="1" aria-hidden="true">
                 <p class="title">Bar 8 AM</p>
             </div>
             <canvas aria-hidden="true"></canvas>
             <div class="caption side" data-in="0.35" data-out="0.5">
-                <p class="line">Meet the Sidecar.</p>
-                <p><span lang="ja">サイドカー</span></p>
+                <p class="line"><span class="en" lang="en">Meet the Sidecar.</span><span class="jp" lang="ja">これが、サイドカー。</span></p>
+                <p><span class="en" lang="ja">サイドカー</span><span class="jp" lang="en">Sidecar</span></p>
                 <p class="price">¥1,300</p>
             </div>
             <div class="caption side" data-in="0.57" data-out="0.75">
-                <p class="line">See what's inside.</p>
+                <p class="line"><span class="en" lang="en">See what's inside.</span><span class="jp" lang="ja">その中身を<wbr>のぞく。</span></p>
             </div>
-            <p class="tag" data-tag="lemon">Lemon juice</p>
-            <p class="tag" data-tag="cointreau">Cointreau</p>
-            <p class="tag" data-tag="brandy">Brandy</p>
+            <p class="tag" data-tag="lemon"><span class="en" lang="en">Lemon juice</span><span class="jp" lang="ja">レモンジュース</span></p>
+            <p class="tag" data-tag="cointreau"><span class="en" lang="en">Cointreau</span><span class="jp" lang="ja">コアントロー</span></p>
+            <p class="tag" data-tag="brandy"><span class="en" lang="en">Brandy</span><span class="jp" lang="ja">ブランデー</span></p>
             <div class="caption finale" data-in="0.89" data-out="1">
-                <p class="quote">Every drink tells a story.</p>
-                <p>Akira, owner of Bar 8 AM</p>
+                <p class="quote"><span class="en" lang="en">Every drink tells a story.</span><span class="jp" lang="ja">一杯のドリンクには<wbr>物語があります。</span></p>
+                <p><span class="en" lang="en">Akira, owner of Bar 8 AM</span><span class="jp" lang="ja">Bar 8 AM オーナー アキラ</span></p>
             </div>
         </div>
     </section>
 
     <main>
         <section class="sellers" id="best-sellers">
-            <h2 class="section-heading">Best Sellers</h2>
+            <h2 class="section-heading"><span class="en" lang="en">Best Sellers</span><span class="jp" lang="ja">人気の一杯</span></h2>
             <div class="pour-track">
                 <div class="gold-line"></div>
                 <article class="drink reveal">
                     <div data-drift="70">
-                        <div class="drink-photo"><img src="home/img/margarita.webp" alt="Margarita" width="900" height="1350" loading="lazy"></div>
+                        <div class="drink-photo"><img src="home/img/margarita.webp" alt="Margarita" data-ja="マルガリータ" width="900" height="1350" loading="lazy"></div>
                     </div>
                     <div class="drink-text" data-drift="-30">
-                        <h3>Margarita</h3>
-                        <p class="ja" lang="ja">マルガリータ</p>
-                        <p class="about">A refreshing blend of tequila, fresh lime juice, and triple sec, served in a salt-rimmed glass.</p>
+                        <h3><span class="en" lang="en">Margarita</span><span class="jp" lang="ja">マルガリータ</span></h3>
+                        <p class="ja"><span class="en" lang="ja">マルガリータ</span><span class="jp" lang="en">Margarita</span></p>
+                        <p class="about"><span class="en" lang="en">A refreshing blend of tequila, fresh lime juice, and triple sec, served in a salt-rimmed glass.</span><span class="jp" lang="ja">テキーラ、ライム、トリプルセックの甘酸っぱさに、グラスの縁の塩がよく合う一杯。</span></p>
                         <p class="price">¥1,300</p>
                     </div>
                 </article>
                 <article class="drink reveal">
                     <div data-drift="70">
-                        <div class="drink-photo"><img src="home/img/old-fashioned.webp" alt="Old Fashioned" width="900" height="600" loading="lazy"></div>
+                        <div class="drink-photo"><img src="home/img/old-fashioned.webp" alt="Old Fashioned" data-ja="オールドファッションド" width="900" height="600" loading="lazy"></div>
                     </div>
                     <div class="drink-text" data-drift="-30">
-                        <h3>Old Fashioned</h3>
-                        <p class="ja" lang="ja">オールドファッションド</p>
-                        <p class="about">Bourbon, bitters, sugar, and a twist of orange peel.</p>
+                        <h3><span class="en" lang="en">Old Fashioned</span><span class="jp" lang="ja">オールドファッションド</span></h3>
+                        <p class="ja"><span class="en" lang="ja">オールドファッションド</span><span class="jp" lang="en">Old Fashioned</span></p>
+                        <p class="about"><span class="en" lang="en">Bourbon, bitters, sugar, and a twist of orange peel.</span><span class="jp" lang="ja">バーボン、ビターズ、砂糖、そしてオレンジピールの香り。</span></p>
                         <p class="price">¥1,300</p>
                     </div>
                 </article>
                 <article class="drink reveal">
                     <div data-drift="70">
-                        <div class="drink-photo"><img src="home/img/martini.webp" alt="Martini" width="900" height="1350" loading="lazy"></div>
+                        <div class="drink-photo"><img src="home/img/martini.webp" alt="Martini" data-ja="マティーニ" width="900" height="1350" loading="lazy"></div>
                     </div>
                     <div class="drink-text" data-drift="-30">
-                        <h3>Martini</h3>
-                        <p class="ja" lang="ja">マティーニ</p>
-                        <p class="about">Gin and dry vermouth, finished with an olive.</p>
+                        <h3><span class="en" lang="en">Martini</span><span class="jp" lang="ja">マティーニ</span></h3>
+                        <p class="ja"><span class="en" lang="ja">マティーニ</span><span class="jp" lang="en">Martini</span></p>
+                        <p class="about"><span class="en" lang="en">Gin and dry vermouth, finished with an olive.</span><span class="jp" lang="ja">ジンとドライベルモット。仕上げにオリーブを添えて。</span></p>
                         <p class="price">¥1,600</p>
                     </div>
                 </article>
                 <article class="drink reveal">
                     <div data-drift="70">
-                        <div class="drink-photo"><img src="home/img/shirley-temple.webp" alt="Shirley Temple" width="900" height="1200" loading="lazy"></div>
+                        <div class="drink-photo"><img src="home/img/shirley-temple.webp" alt="Shirley Temple" data-ja="シャーリーテンプル" width="900" height="1200" loading="lazy"></div>
                     </div>
                     <div class="drink-text" data-drift="-30">
-                        <h3>Shirley Temple</h3>
-                        <p class="ja" lang="ja">シャーリーテンプル</p>
-                        <p class="about">Ginger ale, grenadine, and a cherry. No alcohol.</p>
+                        <h3><span class="en" lang="en">Shirley Temple</span><span class="jp" lang="ja">シャーリーテンプル</span></h3>
+                        <p class="ja"><span class="en" lang="ja">シャーリーテンプル</span><span class="jp" lang="en">Shirley Temple</span></p>
+                        <p class="about"><span class="en" lang="en">Ginger ale, grenadine, and a cherry. No alcohol.</span><span class="jp" lang="ja">ジンジャーエール、グレナデンシロップ、チェリー。ノンアルコールです。</span></p>
                         <p class="price">¥900</p>
                     </div>
                 </article>
@@ -109,42 +119,57 @@
         </section>
 
         <section class="categories" id="menu">
-            <h2 class="section-heading">Choose your drink</h2>
-            <nav class="pills" aria-label="Menu">
-                <a class="pill" href="menu.html#cocktails">Cocktails</a>
-                <a class="pill" href="menu.html#mocktails">Mocktails</a>
-                <a class="pill" href="menu.html#whisky">Whisky</a>
-                <a class="pill" href="menu.html#beer">Beer</a>
-                <a class="pill" href="menu.html#wine">Wine</a>
-                <a class="pill" href="menu.html#champagne">Champagne</a>
-                <a class="pill" href="menu.html#food">Food</a>
+            <h2 class="section-heading"><span class="en" lang="en">Choose your drink</span><span class="jp" lang="ja">ドリンクを選ぶ</span></h2>
+            <nav class="pills" aria-label="Menu" data-ja="メニュー">
+                <a class="pill" href="menu.html#cocktails"><span class="en" lang="en">Cocktails</span><span class="jp" lang="ja">カクテル</span></a>
+                <a class="pill" href="menu.html#mocktails"><span class="en" lang="en">Mocktails</span><span class="jp" lang="ja">ノンアルコール</span></a>
+                <a class="pill" href="menu.html#whisky"><span class="en" lang="en">Whisky</span><span class="jp" lang="ja">ウイスキー</span></a>
+                <a class="pill" href="menu.html#beer"><span class="en" lang="en">Beer</span><span class="jp" lang="ja">ビール</span></a>
+                <a class="pill" href="menu.html#wine"><span class="en" lang="en">Wine</span><span class="jp" lang="ja">ワイン</span></a>
+                <a class="pill" href="menu.html#champagne"><span class="en" lang="en">Champagne</span><span class="jp" lang="ja">シャンパン</span></a>
+                <a class="pill" href="menu.html#food"><span class="en" lang="en">Food</span><span class="jp" lang="ja">フード</span></a>
             </nav>
         </section>
 
         <section class="find" id="find-us">
-            <img class="map" src="images/Where.png" alt="Street map from Ōmiya Station East Exit to Bar 8 AM" width="397" height="492" loading="lazy">
+            <img class="map" src="images/Where.png" alt="Street map from Ōmiya Station East Exit to Bar 8 AM" data-ja="大宮駅東口から Bar 8 AM までの地図" width="397" height="492" loading="lazy">
             <div>
-                <h2 class="section-heading">Find us</h2>
+                <h2 class="section-heading"><span class="en" lang="en">Find us</span><span class="jp" lang="ja">アクセス</span></h2>
+                <!-- Opening hours, address and phone number are only written here -->
+                <dl class="details">
+                    <div>
+                        <dt><span class="en" lang="en">Open</span><span class="jp" lang="ja">営業時間</span></dt>
+                        <dd><span class="en" lang="en">From 7:00 PM until late</span><span class="jp" lang="ja">19:00〜Last</span></dd>
+                    </div>
+                    <div>
+                        <dt><span class="en" lang="en">Address</span><span class="jp" lang="ja">住所</span></dt>
+                        <dd><span class="en" lang="en">Hashimoto Building 101, 1-32 Shimocho, Ōmiya-ku, Saitama 330-0844</span><span class="jp" lang="ja">〒330-0844 埼玉県さいたま市大宮区下町1-32 橋本ビル101</span></dd>
+                    </div>
+                    <div>
+                        <dt><span class="en" lang="en">Phone</span><span class="jp" lang="ja">電話</span></dt>
+                        <dd><a href="tel:+81487883336">048-788-3336</a></dd>
+                    </div>
+                </dl>
                 <ol>
-                    <li>Head to Ōmiya Station East Exit</li>
-                    <li>Walk straight for 5 minutes</li>
-                    <li>Turn left at the Lawson convenience store</li>
-                    <li>We're on your right, next to Hotel Ōmiya</li>
+                    <li><span class="en" lang="en">Head to Ōmiya Station East Exit</span><span class="jp" lang="ja">大宮駅東口を出ます</span></li>
+                    <li><span class="en" lang="en">Walk straight for 5 minutes</span><span class="jp" lang="ja">まっすぐ5分歩きます</span></li>
+                    <li><span class="en" lang="en">Turn left at the Lawson convenience store</span><span class="jp" lang="ja">ローソンで左折します</span></li>
+                    <li><span class="en" lang="en">We're on your right, next to Hotel Ōmiya</span><span class="jp" lang="ja">ホテル大宮の隣、右手にあります</span></li>
                 </ol>
                 <div class="actions">
-                    <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%208AM%20Omiya%20Saitama">Open Google Maps</a>
+                    <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%A4%A7%E5%AE%AE%E5%8C%BA%E4%B8%8B%E7%94%BA1-32%20%E6%A9%8B%E6%9C%AC%E3%83%93%E3%83%AB"><span class="en" lang="en">Open Google Maps</span><span class="jp" lang="ja">Google マップを開く</span></a>
                     <a class="pill" href="https://www.instagram.com/bar8_am/">Instagram</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <nav class="route" aria-label="On this page">
+    <nav class="route" aria-label="On this page" data-ja="ページ内メニュー">
         <span class="route-line"><span class="route-fill"></span></span>
-        <a href="#story"><span>Story</span></a>
-        <a href="#best-sellers"><span>Best Sellers</span></a>
-        <a href="#menu"><span>Menu</span></a>
-        <a href="#find-us"><span>Find Us</span></a>
+        <a href="#story"><span><span class="en" lang="en">Story</span><span class="jp" lang="ja">ストーリー</span></span></a>
+        <a href="#best-sellers"><span><span class="en" lang="en">Best Sellers</span><span class="jp" lang="ja">人気の一杯</span></span></a>
+        <a href="#menu"><span><span class="en" lang="en">Menu</span><span class="jp" lang="ja">メニュー</span></span></a>
+        <a href="#find-us"><span><span class="en" lang="en">Find Us</span><span class="jp" lang="ja">アクセス</span></span></a>
     </nav>
 
     <footer>

@@ -1,53 +1,6 @@
-/* Bar 8 AM - menu. Colours, fonts, logo, footer and the gold line come from ../home/home.css */
+/* Bar 8 AM - menu. Colours, fonts, top row, language switch, footer and the gold line come from ../home/home.css */
 
-:root { --top: 60px; }
-@media (max-height: 480px) { :root { --top: 48px; } }
 body { overflow-x: clip; }
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* ---------- Top row ---------- */
-.top {
-  position: fixed;
-  z-index: 9;
-  inset: 0 0 auto;
-  height: var(--top);
-  padding: 0 var(--pad);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  background: linear-gradient(var(--ink) 72%, transparent);
-}
-.wordmark {
-  justify-self: start;
-  display: grid;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--display);
-  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 2rem);
-  color: var(--gold);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.top .badge { position: static; justify-self: end; }
-.top .badge img { width: clamp(38px, 5svh, 48px); }
-.switch { display: flex; border: 1px solid var(--gold-deep); border-radius: 999px; background: var(--ink); }
-.switch button {
-  min-width: 48px;
-  height: 38px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--muted);
-  font: 600 0.95rem var(--heading);
-  cursor: pointer;
-}
-.switch button:lang(ja) { font: 700 0.85rem var(--japanese); }
-.switch [aria-pressed="true"] { background: var(--gold); color: var(--ink); }
-html:not(.spotlit) .switch { visibility: hidden; } /* without JavaScript the menu stays in English */
-
-/* ---------- Language: both are in the page, and <html lang> decides which one shows ---------- */
-:root:not(:lang(ja)) .jp, :root:lang(ja) .en { display: none; }
 
 /* ---------- Gold line with seven stops: slides sideways on phones ---------- */
 .route {
@@ -84,8 +37,7 @@ html:not(.spotlit) .switch { visibility: hidden; } /* without JavaScript the men
 .group :lang(ja) { margin-left: 0.5em; font-size: 0.75em; font-weight: 400; color: var(--muted); }
 .called { font-family: var(--heading); font-weight: 600; line-height: 1.2; font-variant-numeric: lining-nums; }
 .called .ja { font-size: 0.55em; font-weight: 400; color: var(--muted); }
-/* Keep small characters such as ー off the start of a line; under the photo, break between phrases where the browser can */
-:root:lang(ja) { line-break: strict; }
+/* Under the photo, break between phrases where the browser can */
 :root:lang(ja) .spot-words { word-break: auto-phrase; }
 :root:lang(ja) .route { --stop: 116px; }
 /* In Japanese, the Japanese name comes first and large */
@@ -160,8 +112,4 @@ html:not(.spotlit) .track { display: none; }
   .room { --size: 44svh; }
   .disc { top: calc(var(--top) + 6px); translate: -50% 0; }
   .spot-words { top: calc(var(--top) + var(--size) + 18px); left: 4vw; right: 4vw; font-size: 0.82em; line-height: 1.35; }
-}
-
-@media (hover: hover) {
-  .wordmark:hover, .switch button:not([aria-pressed="true"]):hover { color: var(--gold-light); }
 }

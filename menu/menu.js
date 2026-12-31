@@ -101,34 +101,5 @@ function choose(event) {
   light(i);
 }
 
-// Language switch. The choice is remembered for the next visit.
-const root = document.documentElement;
-const buttons = document.querySelectorAll('.switch button');
-function speak(language) {
-  root.lang = language;
-  document.title = language === 'ja' ? 'Bar 8 AM - メニュー' : 'Bar 8 AM - Menu';
-  document.querySelector('.badge').href = language === 'ja' ? 'about-jp.html' : 'about-en.html';
-  for (const button of buttons) button.setAttribute('aria-pressed', button.value === language);
-}
-speak(root.lang);
-document.querySelector('.switch').addEventListener('click', ({ target }) => {
-  const language = target.closest('button')?.value;
-  if (!language || language === root.lang) return;
-  // The two languages have different line lengths, so keep the same drink at the same height.
-  const { el } = items[lit];
-  const height = el.getBoundingClientRect().top;
-  const atTop = window.scrollY < 2;
-  const settle = () => {
-    if (!atTop) window.scrollTo({ top: pageTop(el) - height, behavior: 'instant' });
-    window.dispatchEvent(new Event('resize')); // measure the list again
-  };
-  speak(language);
-  settle();
-  // Once more when that language's fonts have arrived, unless the reader has already scrolled on.
-  const here = window.scrollY;
-  document.fonts.ready.then(() => { if (Math.abs(window.scrollY - here) < 2) settle(); });
-  try { localStorage.setItem('menu-language', language); } catch { /* storage is blocked: the switch still works */ }
-});
-
 goldRoute(document.querySelector('.route'));
 start();

@@ -1,4 +1,4 @@
-/* Bar 8 AM - homepage styles, also used by the menu. The About pages use styles.css */
+/* Bar 8 AM - homepage styles. The colours, top row, gold line, buttons and footer are shared by every page */
 
 :root {
   --ink: #0b0a08;
@@ -17,10 +17,11 @@
   /* The larger value wins, so nothing hides behind a phone's notch or bottom bar */
   --pad: max(clamp(20px, 5vw, 96px), env(safe-area-inset-left), env(safe-area-inset-right));
   --nav: calc(64px + env(safe-area-inset-bottom)); /* height of the gold line navigation */
+  --top: 60px; /* height of the fixed top row on the menu and About pages */
   --out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@media (max-height: 480px) { :root { --nav: calc(48px + env(safe-area-inset-bottom)); } }
+@media (max-height: 480px) { :root { --nav: calc(48px + env(safe-area-inset-bottom)); --top: 48px; } }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -40,6 +41,7 @@ a { color: inherit; }
 
 :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
 section:focus { outline: none; } /* sections only take focus after a navigation tap */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Logo: small so the 150px file stays sharp, never over text ---------- */
 .badge {
@@ -55,6 +57,64 @@ section:focus { outline: none; } /* sections only take focus after a navigation 
   border-radius: 50%;
   transition: transform 0.35s var(--out);
 }
+
+/* ---------- Top row: name, language switch and logo. The homepage has only the switch and the logo ---------- */
+.top {
+  position: fixed;
+  z-index: 9;
+  inset: 0 0 auto;
+  height: var(--top);
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: linear-gradient(var(--ink) 72%, transparent);
+}
+.wordmark {
+  justify-self: start;
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 2rem);
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top .badge { position: static; justify-self: end; }
+.top .badge img { width: clamp(38px, 5svh, 48px); }
+.switch { display: flex; border: 1px solid var(--gold-deep); border-radius: 999px; background: var(--ink); }
+.switch button {
+  min-width: 48px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 600 0.95rem var(--heading);
+  cursor: pointer;
+}
+.switch button:lang(ja) { font: 700 0.85rem var(--japanese); }
+.switch [aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+html:not(.can-switch) .switch { visibility: hidden; } /* without JavaScript the page stays in English */
+
+body > .switch {
+  position: absolute;
+  z-index: 5;
+  top: calc(clamp(12px, 2.5svh, 28px) + (clamp(48px, 11svh, 75px) - 40px) / 2); /* level with the logo */
+  left: max(clamp(12px, 2.5vw, 36px), env(safe-area-inset-left));
+}
+
+/* ---------- Language: both are in the page, and <html lang> decides which one shows ---------- */
+:root:not(:lang(ja)) .jp, :root:lang(ja) .en { display: none; }
+/* Keep small characters such as ー off the start of a line. Large text only breaks at commas and at <wbr> */
+:root:lang(ja) { line-break: strict; }
+:is(.line, .section-heading, .quote) .jp { font-size: 0.82em; word-break: keep-all; }
+.line .jp { display: block; width: max-content; max-width: 100%; }
+.pill .jp { font-size: 0.86em; margin-inline: -0.6rem; }
+.tag .jp { font-size: 0.8em; }
+.about .jp { word-break: auto-phrase; } /* breaks between phrases where the browser can */
 
 /* ---------- Gold line navigation: the line pours from stop to stop ---------- */
 .route {
@@ -221,6 +281,7 @@ html:not(.motion) .caption:not(.opening), html:not(.motion) .scroll-cue { displa
   font-weight: 600;
   font-size: clamp(2rem, 1.4rem + 2.8vw, 4rem);
   line-height: 1.15;
+  font-variant-numeric: lining-nums;
   text-align: center;
 }
 
@@ -333,6 +394,11 @@ html:not(.motion) .caption:not(.opening), html:not(.motion) .scroll-cue { displa
 .find ol { margin: 1.4rem 0 0 1.3em; }
 .find li { padding-left: 0.3em; margin-bottom: 0.5rem; }
 .find li::marker { color: var(--gold); }
+.details { margin-top: 1.4rem; border-bottom: 1px solid rgb(136 112 35 / 0.45); }
+.details div { display: grid; grid-template-columns: 5.5em 1fr; gap: 0.8rem; padding: 0.65rem 0; border-top: 1px solid rgb(136 112 35 / 0.45); }
+.details dt { color: var(--gold); font-weight: 700; }
+.details dd { font-variant-numeric: lining-nums; }
+.details a { display: inline-block; margin: -0.5rem 0; padding: 0.5rem 0; color: var(--gold-light); } /* a taller target for thumbs */
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.8rem; }
 @media (min-width: 640px) and (orientation: landscape) {
   .find { grid-template-columns: auto 1fr; align-items: center; justify-items: start; }
@@ -348,6 +414,7 @@ footer a { color: var(--gold-light); }
   .pill:hover { color: var(--ink); }
   .pill:hover::before { transform: none; }
   .badge:hover img { transform: scale(1.08); }
+  .wordmark:hover, .switch button:not([aria-pressed="true"]):hover { color: var(--gold-light); }
   .route a:hover { color: var(--gold-light); }
   .route a:hover::before { border-color: var(--gold-light); box-shadow: 0 0 14px 3px rgb(212 175 55 / 0.55); }
   .drink-photo { transition: box-shadow 0.5s var(--out); }
@@ -397,4 +464,5 @@ html:not(.motion) .tag { display: none; }
   .behind { padding: 22svh 0 0; }
   .behind .title { font-size: clamp(4.4rem, min(24vw, 42svh), 22rem); }
   .finale { display: flex; justify-content: space-between; align-items: baseline; text-align: left; }
+  :root:lang(ja) .finale .quote { max-width: 11em; } /* two lines, clear of the glass */
 }
