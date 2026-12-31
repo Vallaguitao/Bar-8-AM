@@ -37,6 +37,11 @@ export function goldRoute(nav) {
       if (i === now) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    // With many stops the line is wider than a phone, so slide it to keep the current stop in the middle.
+    if (nav.scrollWidth > nav.clientWidth) {
+      const { offsetLeft, offsetWidth } = from.link;
+      nav.scrollTo({ left: offsetLeft - (nav.clientWidth - offsetWidth) / 2, behavior: still ? 'instant' : 'smooth' });
+    }
   }
 
   nav.addEventListener('click', (event) => {
