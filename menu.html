@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- To change a drink, edit its text or price here. Each one is an <li class="item">, with English and Japanese side by side. -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Bar 8 AM menu - cocktails, mocktails, whisky, beer, wine, champagne and food in Ōmiya, Japan">
+    <meta name="theme-color" content="#0b0a08">
+    <title>Bar 8 AM - Menu</title>
+    <link rel="icon" type="image/jpeg" href="images/Bar_8_AM.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@600&family=Satisfy&display=swap">
+    <link rel="stylesheet" href="home/home.css">
+    <link rel="stylesheet" href="menu/menu.css">
+    <script>
+        // Runs before the list draws, so the wrong language or the small photos never flash.
+        document.documentElement.classList.add('spotlit');
+        let language;
+        try { language = localStorage.getItem('menu-language'); } catch { /* storage is blocked */ }
+        if (language !== 'en' && language !== 'ja') language = navigator.language.startsWith('ja') ? 'ja' : 'en';
+        document.documentElement.lang = language;
+    </script>
+    <script type="module" src="menu/menu.js"></script>
+</head>
+<body>
+    <header class="top">
+        <a href="index.html" class="wordmark" lang="en">Bar 8 AM</a>
+        <div class="switch" role="group" aria-label="Language / 言語">
+            <button type="button" value="en" lang="en">EN</button>
+            <button type="button" value="ja" lang="ja">日本語</button>
+        </div>
+        <a href="about-en.html" class="badge"><img src="images/Bar_8_AM.jpg" alt="About Bar 8 AM" width="150" height="150"></a>
+    </header>
+
+    <div class="room">
+        <div class="track" aria-hidden="true">
+            <div class="spot">
+                <div class="lamp">
+                    <div class="frame"><div class="light"></div><div class="disc"><img alt=""></div></div>
+                    <div class="frame"><div class="light"></div><div class="disc"><img alt=""></div></div>
+                    <div class="spot-words"><p class="taste"></p><p class="facts"></p></div>
+                </div>
+            </div>
+        </div>
+
+        <main class="menu">
+            <h1 class="unseen">Bar 8 AM menu</h1>
+            <section class="chapter" id="cocktails">
+                <header class="chapter-title">
+                    <h2 lang="en">Cocktails</h2>
+                    <p lang="ja">カクテル</p>
+                </header>
+                <h3 class="group"><span lang="en">Gin</span> <span lang="ja">ジン</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 175 95">
+                        <img src="images/menu/gin-and-tonic.webp" alt="" width="600" height="600" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Gin and Tonic</span> <span class="ja" lang="ja">ジントニック</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Gin, tonic water, lime</span><span class="jp" lang="ja">ジン、トニックウォーター、ライム</span></p>
+                            <p class="taste"><span class="en" lang="en">A classic, refreshing long drink highlighting the crisp notes of gin and tonic.</span><span class="jp" lang="ja">ジンの清涼感溢れる香りとトニックウォーターの苦味が引き立つ、定番中の定番ロングカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 10% · Long glass</span><span class="jp" lang="ja">約10% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 157 92; --at: 45% 50%">
+                        <img src="images/menu/gin-buck.webp" alt="" width="1100" height="824" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Gin Buck</span> <span class="ja" lang="ja">ジンバック</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Gin, ginger ale, lemon juice</span><span class="jp" lang="ja">ジン、ジンジャーエール、レモンジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A bubbly blend of gin, ginger ale, and fresh lemon for a sweet and tangy balance.</span><span class="jp" lang="ja">ジンにジンジャーエールとレモンを合わせた、すっきりとした甘みと酸味のバランスが抜群の一杯。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 11% · Long glass</span><span class="jp" lang="ja">約11% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 183 97">
+                        <img src="images/menu/gimlet.webp" alt="" width="1100" height="727" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Gimlet</span> <span class="ja" lang="ja">ギムレット</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Gin, lime juice, simple syrup</span><span class="jp" lang="ja">ジン、ライムジュース、シロップ</span></p>
+                            <p class="taste"><span class="en" lang="en">A sharp, clean short cocktail featuring a classic balance of gin and lime.</span><span class="jp" lang="ja">ジンとライムジュースがシャープに調和した、すっきりとした辛口のクラシックショートカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 25% · Cocktail glass</span><span class="jp" lang="ja">約25% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 212 175 55">
+                        <img src="images/menu/white-lady.webp" alt="" width="900" height="836" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">White Lady</span> <span class="ja" lang="ja">ホワイトレディ</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Gin, Cointreau, lemon juice</span><span class="jp" lang="ja">ジン、コアントロー、レモンジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">An elegant, silky cocktail with gin, orange liqueur, and lemon juice.</span><span class="jp" lang="ja">ジンをベースに、オレンジのリキュールとレモンを合わせた、白濁した上品で甘酸っぱい一杯。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 26% · Cocktail glass</span><span class="jp" lang="ja">約26% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 212 175 55">
+                        <img src="images/menu/martini.webp" alt="" width="733" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Martini</span> <span class="ja" lang="ja">マティーニ</span></h4>
+                            <p class="price">¥1,600</p>
+                            <p class="made"><span class="en" lang="en">Gin, dry vermouth, olive</span><span class="jp" lang="ja">ジン、ドライベルモット、オリーブ</span></p>
+                            <p class="taste"><span class="en" lang="en">Often called the 'King of Cocktails'. A dry, sophisticated mix of gin and vermouth.</span><span class="jp" lang="ja">「カクテルの王様」と呼ばれる一杯。ジンの深いボタニカル香とドライベルモットのキレ。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 30% · Cocktail glass</span><span class="jp" lang="ja">約30% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Vodka</span> <span lang="ja">ウォッカ</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 130 77">
+                        <img src="images/menu/salty-dog.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Salty Dog</span> <span class="ja" lang="ja">ソルティドッグ</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Vodka, grapefruit juice, salt rim</span><span class="jp" lang="ja">ウォッカ、グレープフルーツジュース、塩</span></p>
+                            <p class="taste"><span class="en" lang="en">Vodka and grapefruit juice, enhanced and framed by a salted rim.</span><span class="jp" lang="ja">ウォッカにグレープフルーツを合わせ、グラスの縁の塩がフルーティな酸味を引き締める名作。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 13% · Glass</span><span class="jp" lang="ja">約13% · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 149 40">
+                        <img src="images/menu/screwdriver.webp" alt="" width="735" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Screwdriver</span> <span class="ja" lang="ja">スクリュードライバー</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Vodka, orange juice</span><span class="jp" lang="ja">ウォッカ、オレンジジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A classic, approachable combination of vodka and sweet orange juice.</span><span class="jp" lang="ja">ウォッカとオレンジジュースのシンプルな組み合わせ。ジューシーでとても飲みやすい定番カクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 12% · Glass</span><span class="jp" lang="ja">約12% · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 174 87">
+                        <img src="images/menu/kamikaze.webp" alt="" width="1100" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Kamikaze</span> <span class="ja" lang="ja">カミカゼ</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Vodka, triple sec, lime juice</span><span class="jp" lang="ja">ウォッカ、トリプルセック、ライムジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A bold, sharp shot of vodka, triple sec, and fresh lime juice.</span><span class="jp" lang="ja">ウォッカ、トリプルセック、ライムが織りなす、シャープで切れ味鋭いショートカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 26% · Cocktail glass</span><span class="jp" lang="ja">約26% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 137 66">
+                        <img src="images/menu/balalaika.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Balalaika</span> <span class="ja" lang="ja">バラライカ</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Vodka, white curaçao, lemon juice</span><span class="jp" lang="ja">ウォッカ、ホワイトキュラソー、レモンジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A balanced vodka short drink named after the Russian string instrument, flavored with lemon and Cointreau.</span><span class="jp" lang="ja">ロシアの民族楽器から名付けられた、レモンの酸味とホワイトキュラソーの甘みが心地よいショート。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 26% · Cocktail glass</span><span class="jp" lang="ja">約26% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 129 61">
+                        <img src="images/menu/yukiguni.webp" alt="" width="750" height="750" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Yukiguni</span> <span class="ja" lang="ja">雪国</span></h4>
+                            <p class="price">¥1,600</p>
+                            <p class="made"><span class="en" lang="en">Vodka, white curaçao, lime, green apple liqueur, cherry, sugar rim</span><span class="jp" lang="ja">ウォッカ、ホワイトキュラソー、ライム、グリーンアップルリキュール、チェリー、砂糖</span></p>
+                            <p class="taste"><span class="en" lang="en">A famous Japanese cocktail. Features a sugar-rimmed glass, green apple liqueur, and a red cherry.</span><span class="jp" lang="ja">日本生まれの傑作カクテル。雪景色に見立てた砂糖のグラスに、青リンゴリキュールとチェリーのアクセント。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 20% · Cocktail glass</span><span class="jp" lang="ja">約20% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Rum</span> <span lang="ja">ラム</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 194 199 52">
+                        <img src="images/menu/cuba-libre.webp" alt="" width="734" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Cuba Libre</span> <span class="ja" lang="ja">キューバリブレ</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Rum, cola, fresh lime</span><span class="jp" lang="ja">ラム、コーラ、フレッシュライム</span></p>
+                            <p class="taste"><span class="en" lang="en">A highly popular blend of rich rum, sweet cola, and fresh lime.</span><span class="jp" lang="ja">ラムのコクとコーラの甘みに、ライムの爽やかさを絞った人気の炭酸カクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 11% · Long glass</span><span class="jp" lang="ja">約11% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 212 175 55">
+                        <img src="images/menu/daiquiri.webp" alt="" width="1100" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Daiquiri</span> <span class="ja" lang="ja">ダイキリ</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">White rum, lime juice, simple syrup</span><span class="jp" lang="ja">ホワイトラム、ライムジュース、シュガーシロップ</span></p>
+                            <p class="taste"><span class="en" lang="en">A refined, simple combination of rum, fresh lime, and sugar.</span><span class="jp" lang="ja">ホワイトラム、ライム、砂糖だけの究極のシンプルさ。バーテンダーの技量が試される一杯。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 25% · Cocktail glass</span><span class="jp" lang="ja">約25% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 190 74; --at: 75% 50%">
+                        <img src="images/menu/mojito.webp" alt="" width="733" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Mojito</span> <span class="ja" lang="ja">モヒート</span></h4>
+                            <p class="price">¥1,500</p>
+                            <p class="made"><span class="en" lang="en">White rum, mint, lime, sugar, soda water</span><span class="jp" lang="ja">ホワイトラム、ミント、ライム、砂糖、ソーダ</span></p>
+                            <p class="taste"><span class="en" lang="en">A classic Cuban long drink packed with fresh muddled mint leaves, lime, and soda.</span><span class="jp" lang="ja">フレッシュミントとライムがたっぷり入った、爽快極まりないキューバ発祥のロングカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 13% · Long glass</span><span class="jp" lang="ja">約13% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 125 79">
+                        <img src="images/menu/xyz.webp" alt="" width="825" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">XYZ</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">White rum, white curaçao, lemon juice</span><span class="jp" lang="ja">ホワイトラム、ホワイトキュラソー、レモンジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">Named after the last letters of the alphabet to mean 'the ultimate'. Rum with lemon and orange.</span><span class="jp" lang="ja">「これ以上ない究極」を意味するアルファベットの終端。ラムベースに柑橘が優しく調和。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 26% · Cocktail glass</span><span class="jp" lang="ja">約26% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 123 53">
+                        <img src="images/menu/pina-colada.webp" alt="" width="733" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Piña Colada</span> <span class="ja" lang="ja">ピニャコラーダ</span></h4>
+                            <p class="price">¥1,600</p>
+                            <p class="made"><span class="en" lang="en">Rum, coconut milk, pineapple juice</span><span class="jp" lang="ja">ラム、ココナッツミルク、パイナップルジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A creamy tropical blend of rum, pineapple, and coconut milk.</span><span class="jp" lang="ja">パイナップルとココナッツミルクのまろやかで南国情緒溢れるスイートカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 12% · Long glass</span><span class="jp" lang="ja">約12% · ロング</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Tequila</span> <span lang="ja">テキーラ</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 138 61">
+                        <img src="images/menu/tequila-buck.webp" alt="" width="625" height="625" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Tequila Buck</span> <span class="ja" lang="ja">テキーラバック</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Tequila, ginger ale, lemon juice</span><span class="jp" lang="ja">テキーラ、ジンジャーエール、レモンジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A fizzy and exciting combination of tequila, ginger ale, and lemon juice.</span><span class="jp" lang="ja">テキーラにジンジャーエールとレモンの爽快さを掛け合わせた、のどごし爽やかなカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 12% · Long glass</span><span class="jp" lang="ja">約12% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 135 40">
+                        <img src="images/menu/tequila-sunrise.webp" alt="" width="681" height="1024" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Tequila Sunrise</span> <span class="ja" lang="ja">テキーラサンライズ</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Tequila, orange juice, grenadine syrup</span><span class="jp" lang="ja">テキーラ、オレンジジュース、グレナデンシロップ</span></p>
+                            <p class="taste"><span class="en" lang="en">Visually mimics a sunrise. A sweet, fruity cocktail featuring tequila, orange, and grenadine.</span><span class="jp" lang="ja">朝焼けの空を表現した美しい色彩。オレンジのフルーティな味わいの中にテキーラのコクが溶け合います。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 12% · Long glass</span><span class="jp" lang="ja">約12% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 157 99">
+                        <img src="images/menu/margarita.webp" alt="" width="733" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Margarita</span> <span class="ja" lang="ja">マルガリータ</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Tequila, triple sec, lime juice, salt</span><span class="jp" lang="ja">テキーラ、トリプルセック、ライムジュース、塩</span></p>
+                            <p class="taste"><span class="en" lang="en">A refreshing tequila classic balanced with lime, triple sec, and a salt-rimmed glass.</span><span class="jp" lang="ja">テキーラ、ライム、トリプルセックの完璧な甘酸っぱさに、グラスの縁の塩が抜群の相乗効果をもたらします。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 18% · Cocktail glass</span><span class="jp" lang="ja">約18% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 152 51; --at: 50% 50%">
+                        <img src="images/menu/matador.webp" alt="" width="780" height="956" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Matador</span> <span class="ja" lang="ja">マタドール</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Tequila, pineapple juice, lime juice</span><span class="jp" lang="ja">テキーラ、パイナップルジュース、ライムジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">Named after the bullfighter. A bold mix of tequila, sweet pineapple, and tart lime.</span><span class="jp" lang="ja">闘牛士の名を冠した一杯。テキーラにパイナップルの濃厚な甘みとライムの酸味が融合。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 13% · Glass</span><span class="jp" lang="ja">約13% · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 86 40">
+                        <img src="images/menu/el-diablo.webp" alt="" width="700" height="490" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">El Diablo</span> <span class="ja" lang="ja">エル・ディアブロ</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Tequila, cassis liqueur, ginger ale, lime juice</span><span class="jp" lang="ja">テキーラ、カシスリキュール、ジンジャーエール、ライム</span></p>
+                            <p class="taste"><span class="en" lang="en">Meaning 'The Devil'. A deep red drink combining tequila, rich cassis, and spicy ginger ale.</span><span class="jp" lang="ja">「悪魔」の意味を持つカクテル。カシスの芳醇なコクとジンジャーエールのスパイシーさがテキーラに調和。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 12% · Long glass</span><span class="jp" lang="ja">約12% · ロング</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Whisky and brandy</span> <span lang="ja">ウイスキー・ブランデー</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 145 54">
+                        <img src="images/menu/godfather.webp" alt="" width="900" height="836" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Godfather</span> <span class="ja" lang="ja">ゴッドファザー</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Scotch whisky, amaretto liqueur</span><span class="jp" lang="ja">スコッチウイスキー、アマレット</span></p>
+                            <p class="taste"><span class="en" lang="en">A heavy, spirit-forward cocktail matching Scotch whisky with sweet amaretto liqueur.</span><span class="jp" lang="ja">ウイスキーの重厚感と、アマレット（杏仁）の甘く芳醇なアーモンド香が交差する男気ある一杯。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 33% · Rocks</span><span class="jp" lang="ja">約33% · ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 128 52; --at: 100% 50%">
+                        <img src="images/menu/rusty-nail.webp" alt="" width="1100" height="623" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Rusty Nail</span> <span class="ja" lang="ja">ラスティネイル</span></h4>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Scotch whisky, Drambuie liqueur</span><span class="jp" lang="ja">スコッチウイスキー、ドランブイ</span></p>
+                            <p class="taste"><span class="en" lang="en">Meaning 'rusty nail'. Scotch whisky stirred with honeyed, herbal Drambuie.</span><span class="jp" lang="ja">「錆びた釘」の名を持つ。スコッチウイスキーと、ハチミツ・ハーブ香るドランブイリキュールの深い琥珀色カクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 35% · Rocks</span><span class="jp" lang="ja">約35% · ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 127 67; --at: 70% 50%">
+                        <img src="images/menu/old-fashioned.webp" alt="" width="1100" height="733" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Old Fashioned</span> <span class="ja" lang="ja">オールドファッションド</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Bourbon, Angostura bitters, sugar, orange peel</span><span class="jp" lang="ja">バーボン、アンゴスチュラビターズ、角砂糖、オレンジピール</span></p>
+                            <p class="taste"><span class="en" lang="en">A legendary, spirit-forward classic that highlights bourbon, bitters, and orange peel.</span><span class="jp" lang="ja">アメリカの長い歴史を感じるカクテル。バーボン、ビターズ、ほのかな砂糖とオレンジの香り。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 32% · Rocks</span><span class="jp" lang="ja">約32% · ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 115 69">
+                        <img src="images/menu/manhattan.webp" alt="" width="700" height="700" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Manhattan</span> <span class="ja" lang="ja">マンハッタン</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Rye or Canadian whisky, sweet vermouth, Angostura bitters, cherry</span><span class="jp" lang="ja">ライウイスキー、スイートベルモット、アロマチックビターズ、チェリー</span></p>
+                            <p class="taste"><span class="en" lang="en">Known as the 'Queen of Cocktails'. Elegant and rich with rye whiskey and sweet vermouth.</span><span class="jp" lang="ja">「カクテルの女王」と称される一杯。ライウイスキーの辛口さとスイートベルモットの優雅な甘み。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 28% · Cocktail glass</span><span class="jp" lang="ja">約28% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 134 42; --at: 80% 50%">
+                        <img src="images/menu/sidecar.webp" alt="" width="708" height="643" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Sidecar</span> <span class="ja" lang="ja">サイドカー</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Brandy or whisky, Cointreau, lemon juice</span><span class="jp" lang="ja">ブランデーまたはウイスキー、コアントロー、レモンジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A classic blend of brandy or whisky, orange liqueur, and lemon juice.</span><span class="jp" lang="ja">ブランデーまたはウイスキーベース。柑橘の酸味とスピリッツの調和が素晴らしい人気のカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 26% · Cocktail glass</span><span class="jp" lang="ja">約26% · カクテルグラス</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Wine</span> <span lang="ja">ワイン</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 81 58">
+                        <img src="images/menu/american-lemonade.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">American Lemonade</span> <span class="ja" lang="ja">アメリカンレモネード</span></h4>
+                            <p class="price">¥1,500</p>
+                            <p class="made"><span class="en" lang="en">Red wine, lemon juice, simple syrup, water</span><span class="jp" lang="ja">赤ワイン、レモンジュース、シロップ、冷水</span></p>
+                            <p class="taste"><span class="en" lang="en">A beautiful layered drink with rich red wine floated over tart lemonade.</span><span class="jp" lang="ja">レモネードの上に赤ワインを優しく浮かべた、美しい二層仕立ての低アルコールカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 6% · Long glass</span><span class="jp" lang="ja">約6% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 147 76">
+                        <img src="images/menu/wine-cooler.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Wine Cooler</span> <span class="ja" lang="ja">ワインクーラー</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Wine, orange juice, grenadine syrup, triple sec</span><span class="jp" lang="ja">ワイン、オレンジジュース、グレナデンシロップ、キュラソー</span></p>
+                            <p class="taste"><span class="en" lang="en">A cooling, fruity wine cocktail combining wine with fresh citrus juice.</span><span class="jp" lang="ja">ロゼや白ワインに、オレンジやベリージュースを合わせた爽快なサマーカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 7% · Long glass</span><span class="jp" lang="ja">約7% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 99 199 149">
+                        <img src="images/menu/spritzer.webp" alt="" width="900" height="836" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Spritzer</span> <span class="ja" lang="ja">スプリッツァー</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">White wine, club soda</span><span class="jp" lang="ja">白ワイン、ソーダ</span></p>
+                            <p class="taste"><span class="en" lang="en">A light and bubbly mix of white wine and carbonated soda water.</span><span class="jp" lang="ja">白ワインをソーダで割った極めてシンプルなカクテル。食事を邪魔しないドライな味わい。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 6% · Long glass</span><span class="jp" lang="ja">約6% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 59 74">
+                        <img src="images/menu/kitty.webp" alt="" width="1100" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Kitty</span> <span class="ja" lang="ja">キティ</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Red wine, ginger ale</span><span class="jp" lang="ja">赤ワイン、ジンジャーエール</span></p>
+                            <p class="taste"><span class="en" lang="en">A sweet, easy-drinking combination of red wine and ginger ale.</span><span class="jp" lang="ja">赤ワインをジンジャーエールで割ったカクテル。赤ワインの渋みが和らぎ、甘酸っぱく楽しめます。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 6% · Long glass</span><span class="jp" lang="ja">約6% · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 68 40; --at: 0% 50%">
+                        <img src="images/menu/kir.webp" alt="" width="1100" height="733" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Kir</span> <span class="ja" lang="ja">キール</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">White wine, crème de cassis</span><span class="jp" lang="ja">白ワイン、カシスリキュール</span></p>
+                            <p class="taste"><span class="en" lang="en">A classic French aperitif combining dry white wine with sweet crème de cassis.</span><span class="jp" lang="ja">辛口白ワインにカシスリキュールを合わせた、フランス発祥の優雅でフルーティなカクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">About 12% · Glass</span><span class="jp" lang="ja">約12% · グラス</span></p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            <section class="chapter" id="mocktails">
+                <header class="chapter-title">
+                    <h2 lang="en">Mocktails</h2>
+                    <p lang="ja">ノンアルコール</p>
+                </header>
+                <h3 class="group"><span lang="en">Alcohol-free cocktails</span> <span lang="ja">ノンアルコールカクテル</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 183 99; --at: 50% 50%">
+                        <img src="images/menu/cinderella.webp" alt="" width="733" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Cinderella</span> <span class="ja" lang="ja">シンデレラ</span></h4>
+                            <p class="price">¥900</p>
+                            <p class="made"><span class="en" lang="en">Orange, pineapple, and lemon juices</span><span class="jp" lang="ja">オレンジジュース、パイナップルジュース、レモンジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A tropical, alcohol-free blend of orange, pineapple, and lemon juices.</span><span class="jp" lang="ja">オレンジ、パイン、レモンジュースをシェイクした、フルーティで甘酸っぱいトロピカルノンアルコール。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 42 63">
+                        <img src="images/menu/shirley-temple.webp" alt="" width="825" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Shirley Temple</span> <span class="ja" lang="ja">シャーリーテンプル</span></h4>
+                            <p class="price">¥900</p>
+                            <p class="made"><span class="en" lang="en">Ginger ale, grenadine syrup, cherry</span><span class="jp" lang="ja">ジンジャーエール、グレナデンシロップ、チェリー</span></p>
+                            <p class="taste"><span class="en" lang="en">A sweet and fizzy combination of ginger ale and pomegranate syrup, topped with a cherry.</span><span class="jp" lang="ja">ジンジャーエールにザクロ（グレナデン）シロップの甘みを加え、チェリーを添えた大人気モクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Long glass</span><span class="jp" lang="ja">ノンアルコール · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 110 73">
+                        <img src="images/menu/sunset-peach.webp" alt="" width="1100" height="732" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Sunset Peach</span> <span class="ja" lang="ja">サンセットピーチ</span></h4>
+                            <p class="price">¥900</p>
+                            <p class="made"><span class="en" lang="en">Peach nectar, orange juice, cranberry juice</span><span class="jp" lang="ja">ピーチネクター、オレンジ、クランベリージュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A gorgeous peach mocktail layered with orange and cranberry to represent a sunset.</span><span class="jp" lang="ja">ピーチジュースにオレンジとクランベリーを重ね、夕暮れのようなグラデーションを描く一杯。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Long glass</span><span class="jp" lang="ja">ノンアルコール · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 75 46">
+                        <img src="images/menu/virgin-sea-breeze.webp" alt="" width="733" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Virgin Sea Breeze</span> <span class="ja" lang="ja">バージンシーブリーズ</span></h4>
+                            <p class="price">¥900</p>
+                            <p class="made"><span class="en" lang="en">Cranberry juice, grapefruit juice</span><span class="jp" lang="ja">クランベリージュース、グレープフルーツジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A refreshing mix of tart cranberry juice and bitter-sweet grapefruit juice.</span><span class="jp" lang="ja">クランベリージュースの甘酸っぱさと、グレープフルーツのさっぱりとした渋みの爽快なモクテル。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Long glass</span><span class="jp" lang="ja">ノンアルコール · ロング</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 136 49">
+                        <img src="images/menu/virgin-passion.webp" alt="" width="733" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Virgin Passion</span> <span class="ja" lang="ja">バージンパッション</span></h4>
+                            <p class="price">¥900</p>
+                            <p class="made"><span class="en" lang="en">Passion fruit syrup, orange juice, pineapple juice</span><span class="jp" lang="ja">パッションフルーツシロップ、オレンジジュース、パイナップルジュース</span></p>
+                            <p class="taste"><span class="en" lang="en">A vibrant blend highlighting passion fruit aroma with orange and pineapple.</span><span class="jp" lang="ja">パッションフルーツの豊かなトロピカルアロマと、オレンジ＆パインの心地よい余韻。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Long glass</span><span class="jp" lang="ja">ノンアルコール · ロング</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Juice and soft drinks</span> <span lang="ja">ジュース・ソフトドリンク</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 158 40">
+                        <img src="images/menu/orange-juice.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Orange Juice</span> <span class="ja" lang="ja">オレンジジュース</span></h4>
+                            <p class="price">¥500</p>
+                            <p class="made"><span class="en" lang="en">Orange juice</span><span class="jp" lang="ja">オレンジ果汁</span></p>
+                            <p class="taste"><span class="en" lang="en">100% pure, sweet orange juice with natural citrus fruitiness.</span><span class="jp" lang="ja">果汁100%のジューシーなオレンジジュース。フレッシュで豊かな甘み。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 159 72">
+                        <img src="images/menu/pineapple-juice.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Pineapple Juice</span> <span class="ja" lang="ja">パイナップルジュース</span></h4>
+                            <p class="price">¥500</p>
+                            <p class="made"><span class="en" lang="en">Pineapple juice</span><span class="jp" lang="ja">パイナップル果汁</span></p>
+                            <p class="taste"><span class="en" lang="en">Rich and sweet pineapple juice full of tropical aroma.</span><span class="jp" lang="ja">濃厚で甘酸っぱいトロピカルパイナップル果汁。フルーティな香り。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 43 40">
+                        <img src="images/menu/cranberry-juice.webp" alt="" width="1100" height="733" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Cranberry Juice</span> <span class="ja" lang="ja">クランベリージュース</span></h4>
+                            <p class="price">¥500</p>
+                            <p class="made"><span class="en" lang="en">Cranberry juice</span><span class="jp" lang="ja">クランベリー果汁</span></p>
+                            <p class="taste"><span class="en" lang="en">A clean, slightly tart cranberry juice with a refreshing finish.</span><span class="jp" lang="ja">キリッとした酸味と渋みが特徴のクランベリージュース。さっぱりした甘さ。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 89 46">
+                        <img src="images/menu/grapefruit-juice.webp" alt="" width="1100" height="733" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Grapefruit Juice</span> <span class="ja" lang="ja">グレープフルーツジュース</span></h4>
+                            <p class="price">¥500</p>
+                            <p class="made"><span class="en" lang="en">Grapefruit juice</span><span class="jp" lang="ja">グレープフルーツ果汁</span></p>
+                            <p class="taste"><span class="en" lang="en">Juicy grapefruit juice with a characteristic clean, slightly bitter edge.</span><span class="jp" lang="ja">グレープフルーツ独特のほろ苦さと果実感。のどの渇きを潤す一杯。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 112 46">
+                        <img src="images/menu/coca-cola.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Coca-Cola</span> <span class="ja" lang="ja">コカ・コーラ</span></h4>
+                            <p class="price">¥600</p>
+                            <p class="made"><span class="en" lang="en">Coca-Cola</span><span class="jp" lang="ja">コカ・コーラ</span></p>
+                            <p class="taste"><span class="en" lang="en">The world's favorite classic, bubbly, sweet carbonated soft drink.</span><span class="jp" lang="ja">のどごし抜群の定番コーラ。爽快な炭酸としっかりした甘み。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 168 99">
+                        <img src="images/menu/ginger-ale.webp" alt="" width="1100" height="733" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Ginger Ale</span> <span class="ja" lang="ja">ジンジャーエール</span></h4>
+                            <p class="price">¥600</p>
+                            <p class="made"><span class="en" lang="en">Ginger ale</span><span class="jp" lang="ja">ジンジャーエール</span></p>
+                            <p class="taste"><span class="en" lang="en">A clean, bubbly ginger-flavored carbonated beverage.</span><span class="jp" lang="ja">ジンジャーの風味が心地よく香る炭酸飲料。さわやかな刺激。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 212 175 55">
+                        <img src="images/menu/soda-water.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Soda Water</span> <span class="ja" lang="ja">ソーダウォーター</span></h4>
+                            <p class="price">¥600</p>
+                            <p class="made"><span class="en" lang="en">Sparkling water</span><span class="jp" lang="ja">強炭酸水</span></p>
+                            <p class="taste"><span class="en" lang="en">Clean, crisp, sugar-free carbonated sparkling water.</span><span class="jp" lang="ja">無糖のクリーンな強炭酸水。すっきりリフレッシュできます。</span></p>
+                            <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            <section class="chapter" id="whisky">
+                <header class="chapter-title">
+                    <h2 lang="en">Whisky</h2>
+                    <p lang="ja">ウイスキー</p>
+                </header>
+                <h3 class="group"><span lang="en">Islay</span> <span lang="ja">アイラ</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 134 52">
+                        <img src="images/menu/ardbeg-10-years.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Ardbeg 10 Years</span> <span class="ja" lang="ja">アードベッグ10年</span></h4>
+                            <p class="price">¥1,500</p>
+                            <p class="made"><span class="en" lang="en">Islay Single Malt Whisky</span><span class="jp" lang="ja">アイラシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">One of the peatiest and smokiest Islay malts. Complex, intensely smoky, yet balanced with citrus fruitiness.</span><span class="jp" lang="ja">アイラウイスキーの中で最もピーティでスモーキー。繊細なピートの深みとレモンの爽快さ。</span></p>
+                            <p class="facts"><span class="en" lang="en">46% · Neat / Rocks / Highball</span><span class="jp" lang="ja">46% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 154 99; --at: 25% 50%">
+                        <img src="images/menu/laphroaig-10-years.webp" alt="" width="1100" height="740" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Laphroaig 10 Years</span> <span class="ja" lang="ja">ラフロイグ10年</span></h4>
+                            <p class="price">¥1,500</p>
+                            <p class="made"><span class="en" lang="en">Islay Single Malt Whisky</span><span class="jp" lang="ja">アイラシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">The iconic medicinal malt. Bold peat smoke, seaweed salinity, and a sweet, smoky finish.</span><span class="jp" lang="ja">「アイラの王様」と称され、薬品を思わせる独特のヨード香、力強いピート、塩辛い海風の味わい。</span></p>
+                            <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 115 40">
+                        <img src="images/menu/lagavulin-16-years.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Lagavulin 16 Years</span> <span class="ja" lang="ja">ラガヴーリン16年</span></h4>
+                            <p class="price">¥1,900</p>
+                            <p class="made"><span class="en" lang="en">Islay Single Malt Whisky</span><span class="jp" lang="ja">アイラシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">An Islay classic. Deep, elegant peat smoke with layers of vanilla and dried fruits.</span><span class="jp" lang="ja">極めてドライで豊かなスモーキーさ。アイラの代表格で、ピート香の中に甘いバニラやドライフルーツが重なります。</span></p>
+                            <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 129 56">
+                        <img src="images/menu/bowmore-12-years.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Bowmore 12 Years</span> <span class="ja" lang="ja">ボウモア12年</span></h4>
+                            <p class="price">¥1,500</p>
+                            <p class="made"><span class="en" lang="en">Islay Single Malt Whisky</span><span class="jp" lang="ja">アイラシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">From the oldest distillery on Islay. Balanced peat smoke, ocean air, and fresh citrus.</span><span class="jp" lang="ja">アイラ島最古の蒸留所。「アイラの女王」と呼ばれ、適度なスモーキーさと潮風、レモンの爽やかさの絶妙なバランス。</span></p>
+                            <p class="facts"><span class="en" lang="en">40% · Neat / Rocks / Highball</span><span class="jp" lang="ja">40% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Speyside, Highland and Scotch</span> <span lang="ja">スペイサイド・ハイランド・スコッチ</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 99 199 189">
+                        <img src="images/menu/the-macallan-12-years.webp" alt="" width="480" height="480" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">The Macallan 12 Years</span> <span class="ja" lang="ja">ザ・マッカラン12年</span></h4>
+                            <p class="price">¥1,900</p>
+                            <p class="made"><span class="en" lang="en">Speyside Single Malt Whisky</span><span class="jp" lang="ja">スペイサイドシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">Often called the 'Rolls-Royce of Single Malts'. Rich dried fruits, wood smoke, and spice from sherry casks.</span><span class="jp" lang="ja">「シングルモルトのロールスロイス」。伝統的なシェリー樽で熟成された、ドライフルーツやスパイス、甘美なオーク香。</span></p>
+                            <p class="facts"><span class="en" lang="en">40% · Neat / Rocks / Highball</span><span class="jp" lang="ja">40% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 51 131 199">
+                        <img src="images/menu/glenmorangie.webp" alt="" width="480" height="480" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Glenmorangie</span> <span class="ja" lang="ja">グレンモーレンジ</span></h4>
+                            <p class="price">¥1,500</p>
+                            <p class="made"><span class="en" lang="en">Highland Single Malt Whisky</span><span class="jp" lang="ja">ハイランドシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">Distilled in Scotland's tallest stills. Highly delicate with notes of vanilla, citrus, and flowers.</span><span class="jp" lang="ja">スコットランドで最も背の高い蒸留器を使用。柑橘系の爽やかさとバニラ、そしてフローラルな心地よいアロマ。</span></p>
+                            <p class="facts"><span class="en" lang="en">40% · Neat / Rocks / Highball</span><span class="jp" lang="ja">40% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 133 42">
+                        <img src="images/menu/dewars.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Dewar's</span> <span class="ja" lang="ja">デュワーズ</span></h4>
+                            <p class="price">¥900</p>
+                            <p class="made"><span class="en" lang="en">Blended Scotch Whisky</span><span class="jp" lang="ja">ブレンデッドスコッチウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">A globally celebrated blended Scotch whisky. Extremely smooth with notes of honey and ripe pear.</span><span class="jp" lang="ja">世界中で愛されるブレンデッドスコッチ。ハチミツや洋ナシの甘みが溶け込んだスムーズな味わい。</span></p>
+                            <p class="facts"><span class="en" lang="en">40% · Neat / Rocks / Highball</span><span class="jp" lang="ja">40% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Blended</span> <span lang="ja">ブレンデッド</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 124 52">
+                        <img src="images/menu/canadian-club.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Canadian Club</span> <span class="ja" lang="ja">カナディアンクラブ</span></h4>
+                            <p class="price">¥900</p>
+                            <p class="made"><span class="en" lang="en">Canadian Whisky</span><span class="jp" lang="ja">カナディアンウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">Affectionately called 'C.C.'. Light, clean, and highly approachable with a gentle sweetness.</span><span class="jp" lang="ja">「C.C.」の愛称で親しまれるカナディアン。ライトで非常にクリーン、すっきりとした甘みが特徴。</span></p>
+                            <p class="facts"><span class="en" lang="en">40% · Neat / Rocks / Highball</span><span class="jp" lang="ja">40% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 128 91">
+                        <img src="images/menu/chivas-mizunara-12-years.webp" alt="" width="423" height="423" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Chivas Regal Mizunara 12 Years</span> <span class="ja" lang="ja">シーバスミズナラ12年</span></h4>
+                            <p class="price">¥1,300</p>
+                            <p class="made"><span class="en" lang="en">Blended Scotch Whisky</span><span class="jp" lang="ja">ブレンデッドスコッチウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">Crafted specifically for Japan and finished in rare Mizunara oak casks. Fruity, sweet, with a hint of spice.</span><span class="jp" lang="ja">日本向けにブレンドされ、希少なミズナラ樽でフィニッシュ。スパイシーさと熟した果実の芳醇な香り。</span></p>
+                            <p class="facts"><span class="en" lang="en">40% · Neat / Rocks / Highball</span><span class="jp" lang="ja">40% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Bourbon</span> <span lang="ja">バーボン</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 120 64">
+                        <img src="images/menu/makers-mark.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Maker's Mark</span> <span class="ja" lang="ja">メーカーズマーク</span></h4>
+                            <p class="price">¥1,000</p>
+                            <p class="made"><span class="en" lang="en">Bourbon Whiskey</span><span class="jp" lang="ja">バーボンウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">A soft, wheated bourbon crafted with care. Distinctively sweet with vanilla and honey notes.</span><span class="jp" lang="ja">冬小麦を使用した、赤い封蝋が印象的なハンドメイドバーボン。バニラやハチミツのふっくらとした甘み。</span></p>
+                            <p class="facts"><span class="en" lang="en">45% · Neat / Rocks / Highball</span><span class="jp" lang="ja">45% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 162 99">
+                        <img src="images/menu/iw-harper-gold.webp" alt="" width="825" height="1100" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">I.W. Harper Gold</span> <span class="ja" lang="ja">I.W.ハーパーゴールド</span></h4>
+                            <p class="price">¥1,000</p>
+                            <p class="made"><span class="en" lang="en">Bourbon Whiskey</span><span class="jp" lang="ja">バーボンウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">A highly stylish gold-medal bourbon. High corn ratio delivers a crisp, bright sweetness.</span><span class="jp" lang="ja">スタイリッシュなゴールドメダル。コーン比率が高く、都会的でキレのある爽快な甘みが魅力。</span></p>
+                            <p class="facts"><span class="en" lang="en">40% · Neat / Rocks / Highball</span><span class="jp" lang="ja">40% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="group"><span lang="en">Japanese</span> <span lang="ja">ジャパニーズ</span></h3>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 122 73">
+                        <img src="images/menu/hakushu-single-malt-nv.webp" alt="" width="1024" height="684" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Hakushu Single Malt NV</span> <span class="ja" lang="ja">白州シングルNV</span></h4>
+                            <p class="price">¥1,500</p>
+                            <p class="made"><span class="en" lang="en">Japanese Single Malt Whisky</span><span class="jp" lang="ja">ジャパニーズシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">From the mountain forest distillery. Fresh herbal notes, crisp green apple, and a clean, smoky touch.</span><span class="jp" lang="ja">南アルプスの森が育んだシングルモルト。みずみずしい新緑の香りと爽やかなミント、そしてほのかなスモーキーさ。</span></p>
+                            <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 143 61">
+                        <img src="images/menu/hakushu-12-years.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Hakushu 12 Years</span> <span class="ja" lang="ja">白州12年</span></h4>
+                            <p class="price">¥1,800</p>
+                            <p class="made"><span class="en" lang="en">Japanese Single Malt Whisky</span><span class="jp" lang="ja">ジャパニーズシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">Aged 12 years in the forest. Rich green fruits, sweet pear, and a deep, complex smoky end.</span><span class="jp" lang="ja">熟成12年以上の原酒を使用。ふっくらとした果実香と豊かなコク、奥行きのあるスモーキーな余韻が長く続きます。</span></p>
+                            <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 144 90">
+                        <img src="images/menu/yamazaki-single-malt-nv.webp" alt="" width="480" height="480" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Yamazaki Single Malt NV</span> <span class="ja" lang="ja">山崎シングルNV</span></h4>
+                            <p class="price">¥1,500</p>
+                            <p class="made"><span class="en" lang="en">Japanese Single Malt Whisky</span><span class="jp" lang="ja">ジャパニーズシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">From Japan's oldest malt distillery. Multi-layered with red berry fruits and sweet Japanese oak (Mizunara).</span><span class="jp" lang="ja">サントリーが誇る日本最古の蒸留所。イチゴやサクランボのような赤いベリー系の果実味、上品なオークの味わい。</span></p>
+                            <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 159 80">
+                        <img src="images/menu/yamazaki-12-years.webp" alt="" width="480" height="480" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Yamazaki 12 Years</span> <span class="ja" lang="ja">山崎12年</span></h4>
+                            <p class="price">¥1,800</p>
+                            <p class="made"><span class="en" lang="en">Japanese Single Malt Whisky</span><span class="jp" lang="ja">ジャパニーズシングルモルトウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">The pioneer of Japanese single malts. Rich Mizunara oak spiciness, dried peach, and long, sweet vanilla.</span><span class="jp" lang="ja">日本の代表的な12年モルト。ミズナラ樽のオリエンタルな伽羅香、バニラや桃を思わせるクリーミーで熟した果実の余韻。</span></p>
+                            <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 103 40">
+                        <img src="images/menu/hibiki.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h4 class="called"><span class="name" lang="en">Hibiki</span> <span class="ja" lang="ja">響</span></h4>
+                            <p class="price">¥1,800</p>
+                            <p class="made"><span class="en" lang="en">Japanese Blended Whisky</span><span class="jp" lang="ja">ジャパニーズブレンデッドウイスキー</span></p>
+                            <p class="taste"><span class="en" lang="en">A harmony of multiple malts and grains representing the Japanese seasons. Sweeter honey and floral notes.</span><span class="jp" lang="ja">「日本の四季」を体現した24面カットのボトル。多種多様なモルトとグレーンが奏でる、オーケストラのような調和とハチミツの甘み。</span></p>
+                            <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            <section class="chapter" id="beer">
+                <header class="chapter-title">
+                    <h2 lang="en">Beer</h2>
+                    <p lang="ja">ビール</p>
+                </header>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 141 71; --at: 50% 50%">
+                        <img src="images/menu/premium-malts-draft.webp" alt="" width="1100" height="734" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Premium Malt's Draft</span> <span class="ja" lang="ja">プレミアムモルツ（生）</span></h3>
+                            <p class="price">¥900</p>
+                            <p class="made"><span class="en" lang="en">Draft beer</span><span class="jp" lang="ja">生ビール</span></p>
+                            <p class="taste"><span class="en" lang="en">Suntory's premium pilsner draft. Features aromatic hops, deep maltiness, and super creamy foam.</span><span class="jp" lang="ja">華やかな香りと深いコク、クリーミーな神泡がたまらないプレミアムビール。徹底された品質で提供。</span></p>
+                            <p class="facts"><span class="en" lang="en">5.5% · Tumbler / Pint</span><span class="jp" lang="ja">5.5% · タンブラー</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 131 49">
+                        <img src="images/menu/corona.webp" alt="" width="1100" height="734" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Corona</span> <span class="ja" lang="ja">コロナ</span></h3>
+                            <p class="price">¥1,000</p>
+                            <p class="made"><span class="en" lang="en">Imported beer (Mexico)</span><span class="jp" lang="ja">輸入ビール（メキシコ）</span></p>
+                            <p class="taste"><span class="en" lang="en">The refreshing Mexican pale lager, served with a fresh lime wedge in the bottle.</span><span class="jp" lang="ja">メキシコ生まれの爽快なラガー。ライムを瓶に押し込み、すっきりクリーンに喉を潤します。</span></p>
+                            <p class="facts"><span class="en" lang="en">4.5% · Bottle</span><span class="jp" lang="ja">4.5% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 137 199 40; --at: 80% 50%">
+                        <img src="images/menu/heineken.webp" alt="" width="734" height="1100" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Heineken</span> <span class="ja" lang="ja">ハイネケン</span></h3>
+                            <p class="price">¥1,000</p>
+                            <p class="made"><span class="en" lang="en">Imported beer (Netherlands)</span><span class="jp" lang="ja">輸入ビール（オランダ）</span></p>
+                            <p class="taste"><span class="en" lang="en">A globally famous Dutch pilsner. Clean, balanced, with subtle fruitiness and a crisp finish.</span><span class="jp" lang="ja">オランダを代表するピュアモルトラガー。バランスの取れたフルーティさとほのかなホップの苦味。</span></p>
+                            <p class="facts"><span class="en" lang="en">5% · Bottle</span><span class="jp" lang="ja">5% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 140 64">
+                        <img src="images/menu/san-miguel-light.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">San Miguel Light</span> <span class="ja" lang="ja">サンミゲライト</span></h3>
+                            <p class="price">¥1,000</p>
+                            <p class="made"><span class="en" lang="en">Imported beer (Philippines)</span><span class="jp" lang="ja">輸入ビール（フィリピン）</span></p>
+                            <p class="taste"><span class="en" lang="en">A popular low-calorie Filipino lager. Extremely light, smooth, and crisp.</span><span class="jp" lang="ja">フィリピン発祥の低カロリーなライトビール。のどごしが非常に軽やかでクリーンな後味。</span></p>
+                            <p class="facts"><span class="en" lang="en">5% · Bottle</span><span class="jp" lang="ja">5% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 212 175 55">
+                        <img src="images/menu/asahi-super-dry.webp" alt="" width="1100" height="849" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Asahi Super Dry</span> <span class="ja" lang="ja">アサヒスーパードライ</span></h3>
+                            <p class="price">¥1,000</p>
+                            <p class="made"><span class="en" lang="en">Bottled beer (Japan)</span><span class="jp" lang="ja">ボトルビール（日本）</span></p>
+                            <p class="taste"><span class="en" lang="en">Japan's signature dry lager. Extremely crisp, clean, with a sharp, refreshing throat-feel.</span><span class="jp" lang="ja">日本の代表的な辛口ラガー。「洗練されたクリアな味、辛口」のキレと鮮烈なのどごし。</span></p>
+                            <p class="facts"><span class="en" lang="en">5% · Bottle</span><span class="jp" lang="ja">5% · ボトル</span></p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            <section class="chapter" id="wine">
+                <header class="chapter-title">
+                    <h2 lang="en">Wine</h2>
+                    <p lang="ja">ワイン</p>
+                </header>
+                <ul class="items">
+                    <li class="item" style="--glow: 212 175 55; --at: 12% 50%">
+                        <img src="images/menu/red-wine-bottle.webp" alt="" width="1100" height="722" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Red Wine, Bottle</span> <span class="ja" lang="ja">赤ワイン（ボトル）</span></h3>
+                            <p class="price">¥7,000</p>
+                            <p class="made"><span class="en" lang="en">Red wine</span><span class="jp" lang="ja">赤ワイン</span></p>
+                            <p class="taste"><span class="en" lang="en">A full bottle of red to share. Ask us about the label.</span><span class="jp" lang="ja">ボトルでゆっくりお楽しみください。銘柄はスタッフにお尋ねください。</span></p>
+                            <p class="facts"><span class="en" lang="en">Bottle</span><span class="jp" lang="ja">ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 119 58">
+                        <img src="images/menu/red-wine-glass.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Red Wine, Glass</span> <span class="ja" lang="ja">グラス赤ワイン</span></h3>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Red wine</span><span class="jp" lang="ja">赤ワイン</span></p>
+                            <p class="taste"><span class="en" lang="en">Our daily house selection of red wine. Smooth tannins, fruity blackberry aromas, and easy drinking.</span><span class="jp" lang="ja">日替わりのハウス赤ワイン。渋みが柔らかく、豊かな果実感とベリー系の親しみやすい香り。</span></p>
+                            <p class="facts"><span class="en" lang="en">Glass</span><span class="jp" lang="ja">グラス</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 173 40">
+                        <img src="images/menu/white-wine-bottle.webp" alt="" width="660" height="1100" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">White Wine, Bottle</span> <span class="ja" lang="ja">白ワイン（ボトル）</span></h3>
+                            <p class="price">¥7,000</p>
+                            <p class="made"><span class="en" lang="en">White wine</span><span class="jp" lang="ja">白ワイン</span></p>
+                            <p class="taste"><span class="en" lang="en">A full bottle of white to share. Ask us about the label.</span><span class="jp" lang="ja">ボトルでゆっくりお楽しみください。銘柄はスタッフにお尋ねください。</span></p>
+                            <p class="facts"><span class="en" lang="en">Bottle</span><span class="jp" lang="ja">ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 140 69">
+                        <img src="images/menu/white-wine-glass.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">White Wine, Glass</span> <span class="ja" lang="ja">グラス白ワイン</span></h3>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">White wine</span><span class="jp" lang="ja">白ワイン</span></p>
+                            <p class="taste"><span class="en" lang="en">Our daily house selection of white wine. Refreshing acidity, citrus notes, and a clean throat-feel.</span><span class="jp" lang="ja">本日のハウス白ワイン。レモンやグレープフルーツを思わせる柑橘の爽やかさと軽快な飲み口。</span></p>
+                            <p class="facts"><span class="en" lang="en">Glass</span><span class="jp" lang="ja">グラス</span></p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            <section class="chapter" id="champagne">
+                <header class="chapter-title">
+                    <h2 lang="en">Champagne</h2>
+                    <p lang="ja">シャンパン</p>
+                </header>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 140 55">
+                        <img src="images/menu/moet-and-chandon.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Moët &amp; Chandon</span> <span class="ja" lang="ja">モエ・エ・シャンドン</span></h3>
+                            <p class="price">¥21,000</p>
+                            <p class="made"><span class="en" lang="en">Champagne (France)</span><span class="jp" lang="ja">シャンパン（フランス）</span></p>
+                            <p class="taste"><span class="en" lang="en">The world's most famous Champagne. Crisp green apple, white flowers, with elegant bubbles and complexity.</span><span class="jp" lang="ja">世界で最も愛されるシャンパン。青リンゴや柑橘の鮮やかなアロマ、しなやかな泡立ちと豊かなミネラル感。</span></p>
+                            <p class="facts"><span class="en" lang="en">12% · Bottle</span><span class="jp" lang="ja">12% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 130 40">
+                        <img src="images/menu/veuve-yellow.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Veuve Yellow</span> <span class="ja" lang="ja">ヴーヴ・イエロー</span></h3>
+                            <p class="price">¥26,000</p>
+                            <p class="made"><span class="en" lang="en">Champagne (France)</span><span class="jp" lang="ja">シャンパン（フランス）</span></p>
+                            <p class="taste"><span class="en" lang="en">The signature Veuve Clicquot Yellow Label. Complex, fruity, with bready yeast notes and bold structure.</span><span class="jp" lang="ja">黄色いラベルの王道ヴーヴ。力強い泡立ち、焼きたてのパンや洋ナシを思わせるフルーティで芳醇なコク。</span></p>
+                            <p class="facts"><span class="en" lang="en">12% · Bottle</span><span class="jp" lang="ja">12% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 127 51">
+                        <img src="images/menu/veuve-white.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Veuve White</span> <span class="ja" lang="ja">ヴーヴ・ホワイト</span></h3>
+                            <p class="price"><span class="en" lang="en">Ask us</span><span class="jp" lang="ja">お尋ねください</span></p>
+                            <p class="made"><span class="en" lang="en">Sweet Champagne (France)</span><span class="jp" lang="ja">甘口シャンパン（フランス）</span></p>
+                            <p class="taste"><span class="en" lang="en">Veuve Clicquot Demi-Sec. A sweeter Champagne style offering rich notes of peach, honey, and ripe pear.</span><span class="jp" lang="ja">ヴーヴ・クリコの甘口シャンパン（ドゥミ・セック）。ピーチやアプリコットの芳醇な甘みと上品な酸味のハーモニー。</span></p>
+                            <p class="facts"><span class="en" lang="en">12% · Bottle</span><span class="jp" lang="ja">12% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 142 62">
+                        <img src="images/menu/krug.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Krug</span> <span class="ja" lang="ja">クリュッグ</span></h3>
+                            <p class="price">¥95,000</p>
+                            <p class="made"><span class="en" lang="en">Premium Champagne (France)</span><span class="jp" lang="ja">プレミアムシャンパン（フランス）</span></p>
+                            <p class="taste"><span class="en" lang="en">Known as the 'King of Champagne'. Rich oak-aged complexity, honey, toasted nuts, and endless depth.</span><span class="jp" lang="ja">「シャンパンの帝王」と称される最高峰。オーク樽発酵による重厚な熟成感、蜂蜜、ナッツ、圧倒的な深み。</span></p>
+                            <p class="facts"><span class="en" lang="en">12% · Bottle</span><span class="jp" lang="ja">12% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 158 79; --at: 55% 50%">
+                        <img src="images/menu/belle-epoque.webp" alt="" width="650" height="650" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Belle Époque</span> <span class="ja" lang="ja">ベル・エポック</span></h3>
+                            <p class="price"><span class="en" lang="en">Ask us</span><span class="jp" lang="ja">お尋ねください</span></p>
+                            <p class="made"><span class="en" lang="en">Premium Champagne (France)</span><span class="jp" lang="ja">プレミアムシャンパン（フランス）</span></p>
+                            <p class="taste"><span class="en" lang="en">Iconic bottle adorned with anemones. Delicate floral aromas, white peach, grapefruit, and absolute silkiness.</span><span class="jp" lang="ja">ボトルにアネモネの花が描かれた芸術品。白い花、桃、グレープフルーツの上品で繊細なフローラルアロマ。</span></p>
+                            <p class="facts"><span class="en" lang="en">12.5% · Bottle</span><span class="jp" lang="ja">12.5% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 150 91">
+                        <img src="images/menu/dom-perignon.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Dom Pérignon</span> <span class="ja" lang="ja">ドン・ペリニヨン</span></h3>
+                            <p class="price"><span class="en" lang="en">Ask us</span><span class="jp" lang="ja">お尋ねください</span></p>
+                            <p class="made"><span class="en" lang="en">Premium Vintage Champagne (France)</span><span class="jp" lang="ja">プレミアムシャンパン（フランス）</span></p>
+                            <p class="taste"><span class="en" lang="en">The iconic vintage Champagne. Toasty yeast notes, dried fruits, perfectly balanced acidity and prestige.</span><span class="jp" lang="ja">「ドンペリ」の愛称で名高い王道。長い酵母熟成によるトースト香、ドライフルーツ、完璧なバランスとキレ。</span></p>
+                            <p class="facts"><span class="en" lang="en">12.5% · Bottle</span><span class="jp" lang="ja">12.5% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 136 65">
+                        <img src="images/menu/armand-gold.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Armand Gold</span> <span class="ja" lang="ja">アルマンド・ゴールド</span></h3>
+                            <p class="price"><span class="en" lang="en">Ask us</span><span class="jp" lang="ja">お尋ねください</span></p>
+                            <p class="made"><span class="en" lang="en">Ultra-Premium Champagne (France)</span><span class="jp" lang="ja">ウルトラプレミアムシャンパン</span></p>
+                            <p class="taste"><span class="en" lang="en">The striking gold Armand de Brignac. Ultra-premium, rich honey, peach notes, creamy texture, and long finish.</span><span class="jp" lang="ja">黄金のボトル「アルマンドブリニャック」。アプリコットやハニー、焼きたてのブリオッシュのリッチな香りとクリーミーな舌触り。</span></p>
+                            <p class="facts"><span class="en" lang="en">12.5% · Bottle</span><span class="jp" lang="ja">12.5% · ボトル</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 136 65">
+                        <img src="images/menu/dom-perignon-p2.webp" alt="" width="900" height="900" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Dom Pérignon P2</span> <span class="ja" lang="ja">ドン・ペリニヨンP2</span></h3>
+                            <p class="price"><span class="en" lang="en">Ask us</span><span class="jp" lang="ja">お尋ねください</span></p>
+                            <p class="made"><span class="en" lang="en">Prestige Vintage Champagne (France)</span><span class="jp" lang="ja">ウルトラプレミアムシャンパン</span></p>
+                            <p class="taste"><span class="en" lang="en">Reached its second Plénitude peak after 15+ years of aging. Power, precision, and monumental finish.</span><span class="jp" lang="ja">15年以上の歳月を経て第二のピーク（プレニチュード2）に達したドンペリ。圧倒的なエネルギーとミネラル感、至高の余韻。</span></p>
+                            <p class="facts"><span class="en" lang="en">12.5% · Bottle</span><span class="jp" lang="ja">12.5% · ボトル</span></p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            <section class="chapter" id="food">
+                <header class="chapter-title">
+                    <h2 lang="en">Food</h2>
+                    <p lang="ja">フード</p>
+                </header>
+                <ul class="items">
+                    <li class="item" style="--glow: 199 111 91">
+                        <img src="images/menu/raw-ham.webp" alt="" width="1100" height="734" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Raw Ham</span> <span class="ja" lang="ja">生ハム</span></h3>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Sliced cured ham</span><span class="jp" lang="ja">生ハムスライス</span></p>
+                            <p class="taste"><span class="en" lang="en">Savory, thinly sliced cured ham. Its rich saltiness matches wine, beer, and classic cocktails perfectly.</span><span class="jp" lang="ja">しっとりとした塩気とまろやかな脂肪のコク。ワインやビールはもちろん、ウイスキーやカクテルとも相性抜群。</span></p>
+                            <p class="facts"><span class="en" lang="en">Plate</span><span class="jp" lang="ja">一皿</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 128 59">
+                        <img src="images/menu/cheese-platter.webp" alt="" width="1100" height="734" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Cheese Platter</span> <span class="ja" lang="ja">チーズ盛り合わせ</span></h3>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Selected cheeses, crackers</span><span class="jp" lang="ja">厳選チーズ各種、クラッカー</span></p>
+                            <p class="taste"><span class="en" lang="en">A curated selection of blue, creamy camembert, and hard cheeses to elevate your drink.</span><span class="jp" lang="ja">熟成されたブルー、クリーミーなカマンベール、ハード系など、お酒の風味を引き立てる厳選されたチーズの盛り合わせ。</span></p>
+                            <p class="facts"><span class="en" lang="en">Platter</span><span class="jp" lang="ja">盛り合わせ</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 138 48">
+                        <img src="images/menu/dried-fruit.webp" alt="" width="880" height="1100" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Dried Fruit</span> <span class="ja" lang="ja">ドライフルーツ</span></h3>
+                            <p class="price">¥1,100</p>
+                            <p class="made"><span class="en" lang="en">Mixed dried fruits</span><span class="jp" lang="ja">ミックスドライフルーツ</span></p>
+                            <p class="taste"><span class="en" lang="en">Concentrated sweet raisins, figs, and mango slices that soften spirit heat.</span><span class="jp" lang="ja">イチジクやレーズン、マンゴーなど、凝縮された自然の甘みがお酒のアルコール感を優しく包みます。</span></p>
+                            <p class="facts"><span class="en" lang="en">Plate</span><span class="jp" lang="ja">一皿</span></p>
+                        </div>
+                    </li>
+                    <li class="item" style="--glow: 199 107 55">
+                        <img src="images/menu/chefs-choice.webp" alt="" width="734" height="1100" loading="lazy">
+                        <div class="words">
+                            <h3 class="called"><span class="name" lang="en">Chef's Choice</span> <span class="ja" lang="ja">おまかせ</span></h3>
+                            <p class="price"><span class="en" lang="en">Ask us</span><span class="jp" lang="ja">お尋ねください</span></p>
+                            <p class="made"><span class="en" lang="en">Daily selected ingredients</span><span class="jp" lang="ja">本日の厳選食材</span></p>
+                            <p class="taste"><span class="en" lang="en">A unique, custom dish prepared by the chef to match your mood and chosen beverages.</span><span class="jp" lang="ja">本日のお客様の気分やお好みのドリンクに合わせ、オーナーシェフが即興でご用意する特別な一皿。</span></p>
+                            <p class="facts"><span class="en" lang="en">Chef's selection</span><span class="jp" lang="ja">おまかせ</span></p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <nav class="route" aria-label="Menu">
+            <span class="route-line"><span class="route-fill"></span></span>
+            <a href="#cocktails"><span><span class="en" lang="en">Cocktails</span><span class="jp" lang="ja">カクテル</span></span></a>
+            <a href="#mocktails"><span><span class="en" lang="en">Mocktails</span><span class="jp" lang="ja">ノンアルコール</span></span></a>
+            <a href="#whisky"><span><span class="en" lang="en">Whisky</span><span class="jp" lang="ja">ウイスキー</span></span></a>
+            <a href="#beer"><span><span class="en" lang="en">Beer</span><span class="jp" lang="ja">ビール</span></span></a>
+            <a href="#wine"><span><span class="en" lang="en">Wine</span><span class="jp" lang="ja">ワイン</span></span></a>
+            <a href="#champagne"><span><span class="en" lang="en">Champagne</span><span class="jp" lang="ja">シャンパン</span></span></a>
+            <a href="#food"><span><span class="en" lang="en">Food</span><span class="jp" lang="ja">フード</span></span></a>
+        </nav>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Bar 8 AM. All rights reserved.</p>
+    </footer>
+</body>
+</html>

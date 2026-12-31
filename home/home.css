@@ -1,4 +1,4 @@
-/* Bar 8 AM - homepage styles. The other pages use styles.css */
+/* Bar 8 AM - homepage styles, also used by the menu. The About pages use styles.css */
 
 :root {
   --ink: #0b0a08;
@@ -32,7 +32,6 @@ body {
   font-family: var(--body);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.2rem);
   line-height: 1.7;
-  padding-bottom: var(--nav);
 }
 
 img { display: block; max-width: 100%; }
@@ -59,9 +58,9 @@ section:focus { outline: none; } /* sections only take focus after a navigation 
 
 /* ---------- Gold line navigation: the line pours from stop to stop ---------- */
 .route {
-  position: fixed;
+  position: sticky; /* it comes after the content in the page, so at the very end it rests on top of the footer */
   z-index: 10;
-  inset: auto 0 0;
+  bottom: 0;
   height: var(--nav);
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   display: grid;
@@ -340,7 +339,8 @@ html:not(.motion) .caption:not(.opening), html:not(.motion) .scroll-cue { displa
   .map { width: min(38vw, 397px); }
 }
 
-footer { border-top: 1px solid var(--gold-deep); padding: 28px var(--pad); text-align: center; color: var(--muted); font-size: 0.95em; }
+footer { padding: 10px var(--pad) calc(14px + env(safe-area-inset-bottom)); text-align: center; color: var(--muted); font-size: 0.85em; }
+@media (max-height: 480px) { footer { padding-top: 2px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); } }
 footer a { color: var(--gold-light); }
 
 /* ---------- Hover: only for devices that really have a pointer ---------- */

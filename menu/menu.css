@@ -1,0 +1,167 @@
+/* Bar 8 AM - menu. Colours, fonts, logo, footer and the gold line come from ../home/home.css */
+
+:root { --top: 60px; }
+@media (max-height: 480px) { :root { --top: 48px; } }
+body { overflow-x: clip; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Top row ---------- */
+.top {
+  position: fixed;
+  z-index: 9;
+  inset: 0 0 auto;
+  height: var(--top);
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: linear-gradient(var(--ink) 72%, transparent);
+}
+.wordmark {
+  justify-self: start;
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 2rem);
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top .badge { position: static; justify-self: end; }
+.top .badge img { width: clamp(38px, 5svh, 48px); }
+.switch { display: flex; border: 1px solid var(--gold-deep); border-radius: 999px; background: var(--ink); }
+.switch button {
+  min-width: 48px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 600 0.95rem var(--heading);
+  cursor: pointer;
+}
+.switch button:lang(ja) { font: 700 0.85rem var(--japanese); }
+.switch [aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+html:not(.spotlit) .switch { visibility: hidden; } /* without JavaScript the menu stays in English */
+
+/* ---------- Language: both are in the page, and <html lang> decides which one shows ---------- */
+:root:not(:lang(ja)) .jp, :root:lang(ja) .en { display: none; }
+
+/* ---------- Gold line with seven stops: slides sideways on phones ---------- */
+.route {
+  height: calc(var(--nav) + 8px);
+  --stop: 108px;
+  grid-template-columns: repeat(7, minmax(var(--stop), 1fr));
+  background: linear-gradient(transparent 8px, var(--ink) 8px);
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.route-line { top: 8px; left: 0; right: auto; width: max(100%, 7 * var(--stop)); }
+.route a { padding-top: 12px; }
+.route a::before, .route a::after { top: 3px; }
+
+/* ---------- Shared menu text ---------- */
+.items { list-style: none; }
+.chapter-title { display: grid; align-content: center; justify-items: center; gap: 0.2em; text-align: center; pointer-events: none; }
+.chapter-title h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3.4rem, min(17.5vw, 40svh), 17rem);
+  line-height: 1.15;
+  padding: 0 0.12em;
+  white-space: nowrap;
+  color: var(--gold);
+  background: linear-gradient(180deg, var(--gold-light) 25%, var(--gold) 55%, #b08d2a 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.chapter-title p { color: var(--ivory); font-size: clamp(1rem, 0.8rem + 1vw, 1.6rem); letter-spacing: 0.12em; }
+.group { font-family: var(--heading); font-weight: 600; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.35rem); color: var(--gold-light); }
+.group :lang(ja) { margin-left: 0.5em; font-size: 0.75em; font-weight: 400; color: var(--muted); }
+.called { font-family: var(--heading); font-weight: 600; line-height: 1.2; font-variant-numeric: lining-nums; }
+.called .ja { font-size: 0.55em; font-weight: 400; color: var(--muted); }
+/* Keep small characters such as ー off the start of a line; under the photo, break between phrases where the browser can */
+:root:lang(ja) { line-break: strict; }
+:root:lang(ja) .spot-words { word-break: auto-phrase; }
+:root:lang(ja) .route { --stop: 116px; }
+/* In Japanese, the Japanese name comes first and large */
+:root:lang(ja) .called { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5em; }
+:root:lang(ja) .called .ja { order: -1; font-size: 0.86em; font-weight: 700; color: inherit; }
+:root:lang(ja) .called .name:not(:last-child) { font-size: 0.6em; color: var(--muted); }
+.item .price { white-space: nowrap; }
+.made, .facts { color: var(--muted); }
+.facts { font-size: 0.92em; }
+
+/* ---------- One photo stays in the light while the list scrolls ---------- */
+.item img { width: 72px; height: 72px; object-fit: cover; object-position: var(--at, 50% 50%); border-radius: 50%; float: left; margin-right: 18px; }
+.motion.spotlit .item img, .spotlit .item img { display: none; } /* the photo lives in the light instead */
+html:not(.spotlit) .track { display: none; }
+
+/* The photo stays in place while the list scrolls. At the very end, the photo, the list and the gold line
+   move up together, because all three are inside .room, and the footer follows below them. */
+.room { position: relative; }
+.track { position: absolute; z-index: 2; inset: 0; pointer-events: none; } /* as tall as the whole menu */
+.spot { position: sticky; top: 0; height: var(--tall); }
+.lamp, .frame { position: absolute; inset: 0; }
+.frame { opacity: 0; }
+.motion .frame { transition: opacity 0.55s ease; } /* only a fade: zooming the photo as well made scrolling drop frames */
+.frame.is-on { opacity: 1; }
+.lamp.is-dark .frame { transition: none; }
+.light { position: absolute; inset: 0; background: radial-gradient(var(--beam), rgb(var(--glow) / 0.36), rgb(var(--glow) / 0.12) 56%, transparent); }
+.disc { position: absolute; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 10px var(--ink); background: var(--panel); }
+.disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, transparent 62%, rgb(11 10 8 / 0.5)); }
+.disc img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
+.spot-words { position: absolute; text-align: center; text-wrap: balance; }
+.spot-words .facts { margin-top: 0.35em; color: var(--gold-light); }
+
+.chapter-title { position: relative; z-index: 3; min-height: 84svh; background: radial-gradient(closest-side, rgb(94 56 20 / 0.42), transparent); }
+.group { padding: 2.4rem 0 0.7rem; }
+.item { position: relative; padding: clamp(12px, 2.1svh, 20px) 0; border-top: 1px solid rgb(136 112 35 / 0.28); }
+.words { display: grid; grid-template-columns: 1fr auto; column-gap: 1.2rem; align-items: baseline; }
+.called { font-size: clamp(1.25rem, 1rem + 1vw, 1.95rem); }
+.called .ja { display: inline-block; }
+.item .price { font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.5rem); }
+.made { grid-column: 1 / -1; }
+.item .taste, .item .facts { grid-column: 1 / -1; }
+.spotlit .item .taste, .spotlit .item .facts { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* shown under the photo; still read aloud here */
+.spotlit .item .words { opacity: 0.66; transition: opacity 0.35s; }
+.spotlit .item.is-lit .words { opacity: 1; }
+.name { transition: color 0.35s; }
+.item.is-lit .called :is(.name, .ja) { color: var(--gold-light); }
+.spotlit .item::before { content: ''; position: absolute; top: calc(clamp(12px, 2.1svh, 20px) + 1.1em); right: calc(100% + 6px); width: 14px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--out); }
+.spotlit .item.is-lit::before { transform: none; }
+
+/* Photo at the top, list below: phones and tablets held upright */
+.room { --size: min(30svh, 74vw); --beam: ellipse 72vw 52% at 50% 46%; --tall: calc(var(--top) + var(--size) + 112px); }
+.spot { background: var(--ink); }
+.spot::after { content: ''; position: absolute; inset: 100% 0 auto; height: 26px; background: linear-gradient(var(--ink), transparent); }
+.disc { width: var(--size); aspect-ratio: 1; top: calc(var(--top) - 2px); left: 50%; translate: -50% 0; }
+.spot-words { left: var(--pad); right: var(--pad); top: calc(var(--top) + var(--size) + 14px); font-size: 0.93em; line-height: 1.4; }
+@media (max-height: 640px) and (orientation: portrait) { .room { --tall: calc(var(--top) + var(--size) + 46px); } .spot-words .taste { display: none; } }
+.menu { padding: 0 var(--pad) max(24px, calc(100svh - var(--tall) - var(--nav) - 190px)); } /* the last item can still reach the light */
+
+/* Photo on the left, list on the right: laptops, tablets and phones held sideways */
+@media (min-width: 600px) and (orientation: landscape) {
+  .room { --size: min(37vw, 60svh); --beam: circle 65vmax at 25% 45%; --tall: 100dvh; }
+  .spot { width: 50vw; background: none; }
+  .spot::after { display: none; }
+  .disc { top: calc(50svh - var(--nav) / 2 - 3svh); translate: -50% -50%; }
+  .light { right: -50vw; }
+  .spot-words { left: 7vw; right: 7vw; top: calc(50svh - var(--nav) / 2 - 3svh + var(--size) / 2 + clamp(14px, 3.4svh, 34px)); font-size: 1em; }
+  .spotlit .item::before { right: calc(100% + 14px); width: clamp(20px, 3.4vw, 60px); }
+  .menu { padding: 0 var(--pad) calc(40svh - 56px) 54vw; }
+  .chapter-title { margin: 0 calc(-1 * var(--pad)) 0 -54vw; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .room { --size: 44svh; }
+  .disc { top: calc(var(--top) + 6px); translate: -50% 0; }
+  .spot-words { top: calc(var(--top) + var(--size) + 18px); left: 4vw; right: 4vw; font-size: 0.82em; line-height: 1.35; }
+}
+
+@media (hover: hover) {
+  .wordmark:hover, .switch button:not([aria-pressed="true"]):hover { color: var(--gold-light); }
+}
