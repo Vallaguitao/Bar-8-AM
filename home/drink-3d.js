@@ -201,6 +201,7 @@ export function build(stage, canvas) {
   let width = 1;
   let height = 1;
   let wide = true;
+  let tall = stops.tall;
   let progress = 0;
   let photoBox = null;
   let ratio = Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 1.75);
@@ -209,15 +210,32 @@ export function build(stage, canvas) {
   let before = 0;
   let slow = 0;
 
+  // Upright screens: on short phones, raise the glass until its foot is clear of the first words.
+  function clearWords() {
+    const words = stage.querySelector('.side').offsetTop - 14;
+    return stops.tall.map((stop, i) => {
+      if (i > 1) return stop;
+      camera.position.set(0, stop.ty + stop.up, stop.d);
+      camera.lookAt(0, stop.ty, 0);
+      camera.updateMatrixWorld();
+      const foot = ((1 - point.set(0, 0, 0.95).project(camera).y) / 2) * height; // front edge of the foot on screen
+      const lift = Math.max(0, foot - words) / height;
+      return { ...stop, ty: stop.ty - lift * 2 * HALF_VIEW * stop.d };
+    });
+  }
+
   function resize() {
     width = stage.clientWidth;
     height = stage.clientHeight;
     wide = width > height;
-    renderer.setPixelRatio(ratio);
+    // Never more than 5 million pixels, so a 4K screen stays smooth.
+    const sharpness = Math.min(ratio, Math.sqrt(5e6 / (width * height)));
+    renderer.setPixelRatio(sharpness);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    specks.material.uniforms.uScale.value = ratio * (height / 800);
+    tall = clearWords();
+    specks.material.uniforms.uScale.value = sharpness * (height / 800);
   }
 
   // The camera stop that lays the 3D glass exactly over the glass in the photo.
@@ -237,7 +255,7 @@ export function build(stage, canvas) {
   }
 
   function view(p) {
-    const path = [overPhoto(), ...(wide ? stops.wide : stops.tall)];
+    const path = [overPhoto(), ...(wide ? stops.wide : tall)];
     let i = 0;
     while (i < path.length - 2 && p > path[i + 1].at) i += 1;
     const a = path[i];

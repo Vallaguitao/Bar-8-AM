@@ -4,16 +4,16 @@ body { overflow-x: clip; }
 
 /* ---------- Gold line with seven stops: slides sideways on phones ---------- */
 .route {
-  height: calc(var(--nav) + 8px);
-  --stop: 108px;
+  height: calc(var(--nav) + 0.5rem);
+  --stop: 6.75rem;
   grid-template-columns: repeat(7, minmax(var(--stop), 1fr));
-  background: linear-gradient(transparent 8px, var(--ink) 8px);
+  background: linear-gradient(transparent 0.5rem, var(--ink) 0.5rem);
   overflow: auto hidden;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
-.route-line { top: 8px; left: 0; right: auto; width: max(100%, 7 * var(--stop)); }
-.route a { padding-top: 12px; }
+.route-line { top: 0.5rem; left: 0; right: auto; width: max(100%, 7 * var(--stop)); }
+.route a { padding-top: 0.75rem; }
 .route a::before, .route a::after { top: 3px; }
 
 /* ---------- Shared menu text ---------- */
@@ -39,7 +39,7 @@ body { overflow-x: clip; }
 .called .ja { font-size: 0.55em; font-weight: 400; color: var(--muted); }
 /* Under the photo, break between phrases where the browser can */
 :root:lang(ja) .spot-words { word-break: auto-phrase; }
-:root:lang(ja) .route { --stop: 116px; }
+:root:lang(ja) .route { --stop: 7.25rem; }
 /* In Japanese, the Japanese name comes first and large */
 :root:lang(ja) .called { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5em; }
 :root:lang(ja) .called .ja { order: -1; font-size: 0.86em; font-weight: 700; color: inherit; }
@@ -49,7 +49,7 @@ body { overflow-x: clip; }
 .facts { font-size: 0.92em; }
 
 /* ---------- One photo stays in the light while the list scrolls ---------- */
-.item img { width: 72px; height: 72px; object-fit: cover; object-position: var(--at, 50% 50%); border-radius: 50%; float: left; margin-right: 18px; }
+.item img { width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: var(--at, 50% 50%); border-radius: 50%; float: left; margin-right: 1.125rem; }
 .motion.spotlit .item img, .spotlit .item img { display: none; } /* the photo lives in the light instead */
 html:not(.spotlit) .track { display: none; }
 
@@ -64,7 +64,7 @@ html:not(.spotlit) .track { display: none; }
 .frame.is-on { opacity: 1; }
 .lamp.is-dark .frame { transition: none; }
 .light { position: absolute; inset: 0; background: radial-gradient(var(--beam), rgb(var(--glow) / 0.36), rgb(var(--glow) / 0.12) 56%, transparent); }
-.disc { position: absolute; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 10px var(--ink); background: var(--panel); }
+.disc { position: absolute; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 0.625rem var(--ink); background: var(--panel); }
 .disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, transparent 62%, rgb(11 10 8 / 0.5)); }
 .disc img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
 .spot-words { position: absolute; text-align: center; text-wrap: balance; }
@@ -72,7 +72,7 @@ html:not(.spotlit) .track { display: none; }
 
 .chapter-title { position: relative; z-index: 3; min-height: 84svh; background: radial-gradient(closest-side, rgb(94 56 20 / 0.42), transparent); }
 .group { padding: 2.4rem 0 0.7rem; }
-.item { position: relative; padding: clamp(12px, 2.1svh, 20px) 0; border-top: 1px solid rgb(136 112 35 / 0.28); }
+.item { position: relative; padding: clamp(0.75rem, 2.1svh, 1.25rem) 0; border-top: 1px solid rgb(136 112 35 / 0.28); }
 .words { display: grid; grid-template-columns: 1fr auto; column-gap: 1.2rem; align-items: baseline; }
 .called { font-size: clamp(1.25rem, 1rem + 1vw, 1.95rem); }
 .called .ja { display: inline-block; }
@@ -84,17 +84,27 @@ html:not(.spotlit) .track { display: none; }
 .spotlit .item.is-lit .words { opacity: 1; }
 .name { transition: color 0.35s; }
 .item.is-lit .called :is(.name, .ja) { color: var(--gold-light); }
-.spotlit .item::before { content: ''; position: absolute; top: calc(clamp(12px, 2.1svh, 20px) + 1.1em); right: calc(100% + 6px); width: 14px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--out); }
+.spotlit .item::before { content: ''; position: absolute; top: calc(clamp(0.75rem, 2.1svh, 1.25rem) + 1.1em); right: calc(100% + 0.375rem); width: 0.875rem; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--out); }
 .spotlit .item.is-lit::before { transform: none; }
 
-/* Photo at the top, list below: phones and tablets held upright */
-.room { --size: min(30svh, 74vw); --beam: ellipse 72vw 52% at 50% 46%; --tall: calc(var(--top) + var(--size) + 112px); }
+/* Photo at the top, list below: tablets held upright */
+.room { --size: min(30svh, 74vw); --beam: ellipse 72vw 52% at 50% 46%; --tall: calc(var(--top) + var(--size) + 7rem); }
 .spot { background: var(--ink); }
-.spot::after { content: ''; position: absolute; inset: 100% 0 auto; height: 26px; background: linear-gradient(var(--ink), transparent); }
+.spot::after { content: ''; position: absolute; inset: 100% 0 auto; height: 1.625rem; background: linear-gradient(var(--ink), transparent); }
 .disc { width: var(--size); aspect-ratio: 1; top: calc(var(--top) - 2px); left: 50%; translate: -50% 0; }
-.spot-words { left: var(--pad); right: var(--pad); top: calc(var(--top) + var(--size) + 14px); font-size: 0.93em; line-height: 1.4; }
-@media (max-height: 640px) and (orientation: portrait) { .room { --tall: calc(var(--top) + var(--size) + 46px); } .spot-words .taste { display: none; } }
-.menu { padding: 0 var(--pad) max(24px, calc(100svh - var(--tall) - var(--nav) - 190px)); } /* the last item can still reach the light */
+.spot-words { left: var(--pad); right: var(--pad); top: calc(var(--top) + var(--size) + 0.875rem); font-size: 0.93em; line-height: 1.4; }
+.menu { padding: 0 var(--pad) max(1.5rem, calc(100svh - var(--tall) - var(--nav) - 11.875rem)); } /* the last item can still reach the light */
+
+/* Phones held upright: a smaller photo with its words beside it, so four or five drinks show at once */
+@media (max-width: 599px) and (orientation: portrait) {
+  .room { --size: clamp(6.25rem, 35vw, 9rem); --beam: ellipse 95vw 80% at 24% 55%; --tall: calc(var(--top) + 9.5rem); }
+  .disc { left: var(--pad); top: calc(var(--top) + 4.6rem); translate: 0 -50%; }
+  .spot-words { left: calc(var(--pad) + var(--size) + 1.15rem); top: calc(var(--top) + 4.6rem); translate: 0 -50%; text-align: left; font-size: clamp(0.75em, 3.6vw, 0.84em); line-height: 1.36; }
+  .item { padding: 0.6rem 0; }
+  .spotlit .item::before { top: calc(0.6rem + 1.1em); }
+  .made { font-size: 0.92em; line-height: 1.45; }
+  .group { padding: 1.5rem 0 0.5rem; }
+}
 
 /* Photo on the left, list on the right: laptops, tablets and phones held sideways */
 @media (min-width: 600px) and (orientation: landscape) {
@@ -103,13 +113,15 @@ html:not(.spotlit) .track { display: none; }
   .spot::after { display: none; }
   .disc { top: calc(50svh - var(--nav) / 2 - 3svh); translate: -50% -50%; }
   .light { right: -50vw; }
-  .spot-words { left: 7vw; right: 7vw; top: calc(50svh - var(--nav) / 2 - 3svh + var(--size) / 2 + clamp(14px, 3.4svh, 34px)); font-size: 1em; }
-  .spotlit .item::before { right: calc(100% + 14px); width: clamp(20px, 3.4vw, 60px); }
-  .menu { padding: 0 var(--pad) calc(40svh - 56px) 54vw; }
-  .chapter-title { margin: 0 calc(-1 * var(--pad)) 0 -54vw; }
+  .spot-words { left: 7vw; right: 7vw; top: calc(50svh - var(--nav) / 2 - 3svh + var(--size) / 2 + clamp(0.875rem, 3.4svh, 2.125rem)); font-size: 1em; }
+  .spotlit .item::before { right: calc(100% + 0.875rem); width: clamp(1.25rem, 3.4vw, 3.75rem); }
+  .menu { padding: 0 max(var(--pad), calc(46vw - 52rem)) calc(40svh - 3.5rem) 54vw; } /* on very wide screens the prices stay near the names */
+  .chapter-title { margin: 0 calc(-1 * max(var(--pad), 46vw - 52rem)) 0 -54vw; }
 }
+/* Shorter tablets: a slightly smaller photo, so its words stay above the gold line */
+@media (min-width: 600px) and (max-height: 720px) and (orientation: landscape) { .room { --size: min(35vw, 51svh); } }
 @media (max-height: 480px) and (orientation: landscape) {
   .room { --size: 44svh; }
-  .disc { top: calc(var(--top) + 6px); translate: -50% 0; }
-  .spot-words { top: calc(var(--top) + var(--size) + 18px); left: 4vw; right: 4vw; font-size: 0.82em; line-height: 1.35; }
+  .disc { top: calc(var(--top) + 0.375rem); translate: -50% 0; }
+  .spot-words { top: calc(var(--top) + var(--size) + 1.125rem); left: 4vw; right: 4vw; font-size: 0.82em; line-height: 1.35; }
 }

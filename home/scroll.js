@@ -45,11 +45,14 @@ export function follow(layout, draw) {
 
 // Runs draw(progress) from 0 to 1 while a tall section scrolls past its pinned stage.
 export function scene(section, draw) {
+  const stage = section.firstElementChild;
+  const nav = document.querySelector('.route');
   let top = 0;
   let length = 1;
   layouts.push(() => {
     top = pageTop(section);
-    length = Math.max(1, section.offsetHeight - window.innerHeight);
+    // The scene and the gold line fill one screen. Their heights stay the same when a phone hides its address bar; the window's does not.
+    length = Math.max(1, section.offsetHeight - stage.offsetHeight - nav.offsetHeight);
   });
   jobs.push((pos) => draw(clamp((pos - top) / length)));
 }

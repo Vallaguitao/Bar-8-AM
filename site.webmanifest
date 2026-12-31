@@ -1,0 +1,8 @@
+{
+  "name": "Bar 8 AM",
+  "short_name": "Bar 8 AM",
+  "display": "standalone",
+  "background_color": "#0b0a08",
+  "theme_color": "#0b0a08",
+  "icons": [{ "src": "images/app-icon.png", "sizes": "192x192", "type": "image/png" }]
+}
