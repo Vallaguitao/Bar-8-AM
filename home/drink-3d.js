@@ -27,11 +27,13 @@ const stops = {
     { at: 0.88, gx: 0, gy: 0, d: 9.8, ty: 1.95, up: 1.5 },
     { at: 1, gx: 0, gy: 0, d: 9.2, ty: 2.0, up: 1.9 },
   ],
+  // Upright screens differ a lot in height, so the first four stops say what must fit instead of d and ty:
+  // the scene from its top to its bottom, half its width, and which words it stays above.
   tall: [
-    { at: 0.36, gx: 0, gy: 0, d: 16.6, ty: 1.6, up: 0.8 },
-    { at: 0.49, gx: 0, gy: 0, d: 16.2, ty: 1.55, up: 2 },
-    { at: 0.6, gx: -0.75, gy: -1, d: 18.8, ty: 1.75, up: 1.5 },
-    { at: 0.75, gx: -0.75, gy: -1, d: 18.4, ty: 1.75, up: 2.8 },
+    { at: 0.36, gx: 0, gy: 0, up: 0.8, top: 6.55, bottom: -0.2, half: 2.15, words: 0 },
+    { at: 0.49, gx: 0, gy: 0, up: 2, top: 6.55, bottom: -0.3, half: 2.1, words: 0 },
+    { at: 0.6, gx: -0.75, gy: -1, up: 1.5, top: 6.65, bottom: -1.3, half: 2.3, words: 1 },
+    { at: 0.75, gx: -0.75, gy: -1, up: 2.8, top: 6.65, bottom: -1.4, half: 2.25, words: 1 },
     { at: 0.88, gx: 0, gy: 0, d: 13.6, ty: 1.35, up: 2.4 },
     { at: 1, gx: 0, gy: 0, d: 13.2, ty: 1.35, up: 3 },
   ],
@@ -176,7 +178,7 @@ export function build(stage, canvas) {
   const shaker = new Group();
   shaker.add(tin);
   set.add(shaker);
-  const LIP = RIM + 1.7;
+  let lip = RIM + 1.7;
 
   const jigger = new Mesh(lathe([[0.36, 0], [0.38, 0.02], [0.15, 0.68], [0.13, 0.74], [0.15, 0.8], [0.31, 1.32], [0.29, 1.32], [0.1, 0.78], [0.1, 0.7], [0.34, 0.02], [0.36, 0]]), copper());
   set.add(jigger);
@@ -204,23 +206,20 @@ export function build(stage, canvas) {
   let tall = stops.tall;
   let progress = 0;
   let photoBox = null;
-  let ratio = Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 1.75);
+  let ratio = Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 2 : 1.75);
   let visible = true;
   let raf = 0;
   let before = 0;
   let slow = 0;
 
-  // Upright screens: on short phones, raise the glass until its foot is clear of the first words.
-  function clearWords() {
-    const words = stage.querySelector('.side').offsetTop - 14;
-    return stops.tall.map((stop, i) => {
-      if (i > 1) return stop;
-      camera.position.set(0, stop.ty + stop.up, stop.d);
-      camera.lookAt(0, stop.ty, 0);
-      camera.updateMatrixWorld();
-      const foot = ((1 - point.set(0, 0, 0.95).project(camera).y) / 2) * height; // front edge of the foot on screen
-      const lift = Math.max(0, foot - words) / height;
-      return { ...stop, ty: stop.ty - lift * 2 * HALF_VIEW * stop.d };
+  // Upright screens: as large as possible with the whole scene between the top of the screen and the words.
+  function fitTall() {
+    const words = [...stage.querySelectorAll('.side')].map((caption) => caption.offsetTop - 14);
+    return stops.tall.map((stop) => {
+      if (stop.words === undefined) return stop;
+      const floor = words[stop.words];
+      const perUnit = Math.min((floor - 14) / (stop.top - stop.bottom), width / 2 / stop.half);
+      return { ...stop, d: height / (2 * HALF_VIEW * perUnit), ty: stop.bottom + (floor - height / 2) / perUnit };
     });
   }
 
@@ -234,7 +233,8 @@ export function build(stage, canvas) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    tall = clearWords();
+    tall = fitTall();
+    lip = RIM + (wide ? 1.7 : 1.05); // held closer to the glass on upright screens, so the whole shaker shows
     specks.material.uniforms.uScale.value = sharpness * (height / 800);
   }
 
@@ -272,10 +272,11 @@ export function build(stage, canvas) {
 
   function pose(p, seconds) {
     view(p);
-    const fill = ease(span(p, 0.335, 0.465));
+    const fill = ease(span(p, 0.352, 0.465));
     const open = bump(p, 0.51, 0.6, 0.755, 0.83);
     const shaking = bump(p, 0.31, 0.345, 0.47, 0.51);
-    const pouring = span(p, 0.335, 0.35) * (1 - span(p, 0.45, 0.472));
+    const falling = span(p, 0.344, 0.356); // only once the shaker has arrived, so the two always touch
+    const pouring = falling * (1 - span(p, 0.45, 0.47));
     const splash = Math.sin(Math.PI * span(p, 0.8, 0.9));
     turning.rotation.y = seconds * 0.2 + p * 6;
 
@@ -288,12 +289,12 @@ export function build(stage, canvas) {
     surface.scale.setScalar(bowl.inner(top) * 0.985);
 
     shaker.visible = shaking > 0.005;
-    shaker.position.set(0.05 + (1 - shaking) * 3.4, LIP + (1 - shaking) * 2.6, 0);
+    shaker.position.set(0.05 + (1 - shaking) * 3.4, lip + (1 - shaking) * 2.6, 0);
     shaker.rotation.z = 0.9 + 1.0 * shaking + 0.08 * pouring;
     stream.visible = pouring > 0.01;
-    const reach = (LIP - top) * (p < 0.4 ? span(p, 0.335, 0.35) : 1);
+    const reach = (lip - top) * falling;
     stream.scale.set(pouring, Math.max(0.01, reach), pouring);
-    stream.position.set(0.02, LIP - reach / 2, 0);
+    stream.position.set(0.02, lip - reach / 2, 0);
 
     wobble.value = open;
     layers.forEach((mesh, i) => {
@@ -318,9 +319,13 @@ export function build(stage, canvas) {
     citrus.position.set(0.72 + (0.83 - 0.72) * settled, floatY + (RIM + 0.13 - floatY) * settled, -0.87 * settled);
     citrus.rotation.set(Math.PI / 2 - 0.35 * (1 - settled), (1 - settled) * (seconds * 0.4 + p * 8) + 0.25, 0.42);
 
+    // On the left of the glass, or in the empty lower right corner on upright screens.
     const reachX = HALF_VIEW * camera.position.z * camera.aspect;
+    const away = (1 - open) * 4;
+    const sway = Math.sin(seconds * 0.7) * 0.07;
     jigger.visible = open > 0.01;
-    jigger.position.set(-Math.min(2.5, reachX - 0.35) + (1 - open) * -4, 1.75 + Math.sin(seconds * 0.7) * 0.07, wide ? -0.5 : -1);
+    if (wide) jigger.position.set(-Math.min(2.5, reachX - 0.35) - away, 1.75 + sway, -0.5);
+    else jigger.position.set(2 + away, 0.6 + sway, -1);
     jigger.rotation.set(0.3, seconds * 0.3, 0.45);
 
     drops.visible = open > 0.01 || splash > 0.01;
@@ -330,7 +335,8 @@ export function build(stage, canvas) {
         const turn = s.angle + seconds * 0.05;
         if (bursting) {
           const r = s.reach * open;
-          dummy.position.set(Math.cos(turn) * r, 3 + (s.height - 3) * open + Math.sin(seconds + i) * 0.05, Math.sin(turn) * r);
+          const spread = wide ? 1 : 0.7; // upright screens: clear of the labels
+          dummy.position.set(Math.cos(turn) * r * spread, 3 + (s.height - 3) * open + Math.sin(seconds + i) * 0.05, Math.sin(turn) * r);
           dummy.scale.setScalar(s.size * clamp(open * 2));
         } else {
           const r = 0.5 + s.reach * 0.35 * splash;

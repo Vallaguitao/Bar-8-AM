@@ -468,6 +468,7 @@ footer a { color: var(--gold-light); }
 .tag::before { content: ''; width: clamp(1.125rem, 5vw, 4.5rem); height: 1px; background: var(--gold); }
 html:not(.motion) .tag { display: none; }
 
+.side { bottom: clamp(1.25rem, 4.5svh, 3rem); }
 @media (orientation: landscape) {
   .side { bottom: auto; top: 50%; translate: 0 -50%; right: 52%; }
   .side .line { max-width: 9ch; }
