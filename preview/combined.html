@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0b0a08">
+    <title>Bar 8 AM - Preview C: Combined</title>
+    <link rel="icon" type="image/jpeg" href="../images/Bar_8_AM.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@600&family=Satisfy&display=swap">
+    <link rel="stylesheet" href="preview.css">
+    <script type="module" src="combined.js"></script>
+</head>
+<body class="combined">
+    <a href="../about-en.html" class="badge"><img src="../images/Bar_8_AM.jpg" alt="About Bar 8 AM" width="150" height="150"></a>
+    <a href="#menu" class="skip">Skip to the menu</a>
+
+    <section class="story">
+        <div class="stage">
+            <img class="photo" src="img/bartender.webp" alt="A bartender straining a cocktail into a coupe glass" width="1333" height="2000" fetchpriority="high">
+            <div class="shade"></div>
+            <div class="edges"></div>
+            <div class="glow"></div>
+            <div class="caption opening" data-in="0" data-out="0.065">
+                <h1 class="title">Bar 8 AM</h1>
+                <p>Ōmiya Station, East Exit</p>
+                <p class="scroll-cue">Scroll to pour</p>
+            </div>
+            <div class="caption" data-in="0.08" data-out="0.155">
+                <p class="line">First, the shake.</p>
+            </div>
+            <div class="caption" data-in="0.165" data-out="0.245">
+                <p class="line">Then, the pour.</p>
+            </div>
+            <div class="caption behind" data-in="0.86" data-out="1">
+                <p class="title">Bar 8 AM</p>
+            </div>
+            <canvas aria-hidden="true"></canvas>
+            <div class="caption side" data-in="0.35" data-out="0.5">
+                <p class="line">Meet the Sidecar.</p>
+                <p><span lang="ja">サイドカー</span></p>
+                <p class="price">¥1,300</p>
+            </div>
+            <div class="caption side" data-in="0.57" data-out="0.75">
+                <p class="line">See what's inside.</p>
+            </div>
+            <p class="tag" data-tag="lemon">Lemon juice</p>
+            <p class="tag" data-tag="cointreau">Cointreau</p>
+            <p class="tag" data-tag="brandy">Brandy</p>
+            <div class="caption finale" data-in="0.89" data-out="1">
+                <p class="quote">Every drink tells a story.</p>
+                <p>Akira, owner of Bar 8 AM</p>
+            </div>
+            <div class="progress"></div>
+        </div>
+    </section>
+
+    <main>
+        <section class="sellers">
+            <h2 class="section-heading">Best Sellers</h2>
+            <div class="pour-track">
+                <div class="gold-line"></div>
+            <article class="drink reveal">
+                <div data-drift="70">
+                    <div class="drink-photo"><img src="img/margarita.webp" alt="Margarita" width="900" height="1350" loading="lazy"></div>
+                </div>
+                <div class="drink-text" data-drift="-30">
+                    <h3>Margarita</h3>
+                    <p class="ja" lang="ja">マルガリータ</p>
+                    <p class="about">A refreshing blend of tequila, fresh lime juice, and triple sec, served in a salt-rimmed glass.</p>
+                    <p class="price">¥1,300</p>
+                </div>
+            </article>
+            <article class="drink reveal">
+                <div data-drift="70">
+                    <div class="drink-photo"><img src="img/old-fashioned.webp" alt="Old Fashioned" width="900" height="600" loading="lazy"></div>
+                </div>
+                <div class="drink-text" data-drift="-30">
+                    <h3>Old Fashioned</h3>
+                    <p class="ja" lang="ja">オールドファッションド</p>
+                    <p class="about">Bourbon, bitters, sugar, and a twist of orange peel.</p>
+                    <p class="price">¥1,300</p>
+                </div>
+            </article>
+            <article class="drink reveal">
+                <div data-drift="70">
+                    <div class="drink-photo"><img src="img/martini.webp" alt="Martini" width="900" height="1350" loading="lazy"></div>
+                </div>
+                <div class="drink-text" data-drift="-30">
+                    <h3>Martini</h3>
+                    <p class="ja" lang="ja">マティーニ</p>
+                    <p class="about">Gin and dry vermouth, finished with an olive.</p>
+                    <p class="price">¥1,600</p>
+                </div>
+            </article>
+            <article class="drink reveal">
+                <div data-drift="70">
+                    <div class="drink-photo"><img src="img/shirley-temple.webp" alt="Shirley Temple" width="900" height="1200" loading="lazy"></div>
+                </div>
+                <div class="drink-text" data-drift="-30">
+                    <h3>Shirley Temple</h3>
+                    <p class="ja" lang="ja">シャーリーテンプル</p>
+                    <p class="about">Ginger ale, grenadine, and a cherry. No alcohol.</p>
+                    <p class="price">¥900</p>
+                </div>
+            </article>
+            </div>
+        </section>
+
+        <section class="categories" id="menu">
+            <h2 class="section-heading">Choose your drink</h2>
+            <nav class="pills" aria-label="Menu">
+                <a class="pill" href="../cocktails.html">Cocktails</a>
+                <a class="pill" href="../mocktails.html">Mocktails</a>
+                <a class="pill" href="../wines.html">Wines</a>
+                <a class="pill" href="../beers.html">Beers</a>
+            </nav>
+        </section>
+
+        <section class="find">
+            <img class="map" src="../images/Where.png" alt="Street map from Ōmiya Station East Exit to Bar 8 AM" width="397" height="492" loading="lazy">
+            <div>
+                <h2 class="section-heading">Find us</h2>
+                <ol>
+                    <li>Head to Ōmiya Station East Exit</li>
+                    <li>Walk straight for 5 minutes</li>
+                    <li>Turn left at the Lawson convenience store</li>
+                    <li>We're on your right, next to Hotel Ōmiya</li>
+                </ol>
+                <div class="actions">
+                    <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%208AM%20Omiya%20Saitama">Open Google Maps</a>
+                    <a class="pill" href="https://www.instagram.com/bar8_am/">Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Preview C: Combined. Try <a href="pour.html">A: The Pour</a> · <a href="glass.html">B: The Glass</a></p>
+    </footer>
+</body>
+</html>

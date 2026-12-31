@@ -47,7 +47,7 @@ export function scene(section, draw) {
 }
 
 // Text that fades in and out at set points: data-in="0.2" data-out="0.4".
-export function captions(stage) {
+export function captions(stage, fade = 0.07) {
   const items = [...stage.querySelectorAll('[data-in]')].map((el) => ({
     el,
     from: Number(el.dataset.in),
@@ -55,8 +55,8 @@ export function captions(stage) {
   }));
   return (p) => {
     for (const { el, from, to } of items) {
-      const enter = from <= 0 ? 1 : ease(span(p, from, from + 0.07));
-      const leave = to >= 1 ? 0 : ease(span(p, to - 0.07, to));
+      const enter = from <= 0 ? 1 : ease(span(p, from, from + fade));
+      const leave = to >= 1 ? 0 : ease(span(p, to - fade, to));
       const shown = enter * (1 - leave);
       el.style.opacity = shown.toFixed(3);
       el.style.visibility = shown < 0.01 ? 'hidden' : 'visible';

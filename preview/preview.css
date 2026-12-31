@@ -308,3 +308,64 @@ footer a { color: var(--gold-light); }
   .glass .opening { display: flex; justify-content: space-between; align-items: flex-start; text-align: left; bottom: clamp(20px, 6svh, 56px); }
   .glass .side { bottom: auto; top: 50%; translate: 0 -50%; right: 50%; }
 }
+
+/* ---------- Preview C: photo and 3D combined ---------- */
+.motion .story.long { height: 900svh; }
+.combined .stage { background: radial-gradient(ellipse 80% 65% at 50% 100%, #2b1a0b, var(--ink) 78%); }
+.combined canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.combined .behind { inset: 0; display: grid; place-items: center; padding-bottom: 6svh; }
+.combined .behind .title { font-size: clamp(4.4rem, min(24vw, 46svh), 22rem); white-space: nowrap; animation: none; }
+.combined .price { font-family: var(--heading); font-weight: 600; font-size: 1.5em; color: var(--gold); font-variant-numeric: lining-nums; }
+.combined .finale { text-align: center; bottom: clamp(20px, 7svh, 72px); }
+.combined .finale p { max-width: none; }
+.combined .finale .quote { font-family: var(--heading); font-weight: 600; font-size: clamp(1.35rem, min(5.4vw, 6svh), 2.2rem); line-height: 1.25; }
+.combined .finale p + p { color: var(--muted); }
+
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: clamp(1.05rem, min(4.6vw, 4.4svh), 1.8rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+.tag::before { content: ''; width: clamp(18px, 5vw, 72px); height: 1px; background: var(--gold); }
+html:not(.motion) .tag, html:not(.motion) .progress { display: none; }
+
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.skip {
+  position: absolute;
+  z-index: 5;
+  top: clamp(12px, 2.5svh, 28px);
+  left: clamp(12px, 2.5vw, 36px);
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  color: var(--gold-light);
+  text-underline-offset: 0.3em;
+}
+
+@media (orientation: landscape) {
+  .combined .side { bottom: auto; top: 50%; translate: 0 -50%; right: 52%; }
+  .combined .side .line { max-width: 9ch; }
+  .combined .behind { padding: 22svh 0 0; }
+  .combined .behind .title { font-size: clamp(4.4rem, min(24vw, 42svh), 22rem); }
+  .combined .finale { display: flex; justify-content: space-between; align-items: baseline; text-align: left; }
+}
