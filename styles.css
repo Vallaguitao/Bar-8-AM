@@ -259,8 +259,6 @@ h1, h2, h3 {
     gap: 60px;
     padding: 60px 120px;
     background: var(--dark-bg);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
 }
 
 .beverage-banner.reverse {
@@ -383,6 +381,13 @@ h1, h2, h3 {
     height: 420px;
 }
 
+/* Map: show the whole picture instead of cropping it */
+.about-image.map {
+    height: auto;
+    aspect-ratio: 397 / 492;
+    border-radius: 24px;
+}
+
 .about-text {
     max-width: 700px;
 }
@@ -503,10 +508,11 @@ h1, h2, h3 {
 
 /* ============================================
    Logo Badge
+   Sits in the header's top-right corner so it never covers content
    ============================================ */
 .logo-badge {
-    position: fixed;
-    bottom: 40px;
+    position: absolute;
+    top: 30px;
     right: 40px;
     z-index: 100;
 }
@@ -926,7 +932,7 @@ h1, h2, h3 {
     }
     
     .logo-badge {
-        bottom: 20px;
+        top: 40px;
         right: 20px;
     }
     
@@ -1136,8 +1142,8 @@ h1, h2, h3 {
     }
     
     .logo-badge {
-        bottom: 8px;
-        right: 8px;
+        top: 10px;
+        right: 12px;
     }
     
     .logo-badge img {
@@ -1347,8 +1353,8 @@ h1, h2, h3 {
     }
     
     .logo-badge {
-        bottom: 15px;
-        right: 15px;
+        top: 15px;
+        right: 12px;
     }
     
     .logo-badge img {
@@ -1482,6 +1488,15 @@ h1, h2, h3 {
     
     .nav-button span {
         font-size: 12px;
+    }
+    
+    .logo-badge {
+        right: 8px;
+    }
+    
+    .logo-badge img {
+        width: 46px;
+        height: 46px;
     }
     
     .beverage-image {
