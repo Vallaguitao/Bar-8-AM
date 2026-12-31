@@ -1,5 +1,5 @@
 // A: the drink on the reading line steps into the light.
-import { follow, pageTop, start, clamp } from '../home/scroll.js';
+import { follow, pageTop, start, clamp, ease, still } from '../home/scroll.js';
 import { goldRoute } from '../home/nav.js';
 
 const spot = document.querySelector('.spot');
@@ -58,19 +58,31 @@ follow(
     const strip = spot.getBoundingClientRect();
     reading = strip.width < window.innerWidth * 0.9 ? view * 0.44 : strip.height + Math.max((view - strip.height) * 0.2, 80);
     for (const item of items) item.middle = pageTop(item.el) + item.el.offsetHeight / 2;
-    for (const title of titles) title.middle = pageTop(title.el) + title.el.offsetHeight / 2;
+    // Measured from the category, because the title itself is moved below.
+    for (const title of titles) title.middle = pageTop(title.el.parentElement) + title.el.offsetHeight / 2;
   },
   (pos) => {
     const eye = pos + reading;
     let best = 0;
     items.forEach(({ middle }, i) => { if (Math.abs(middle - eye) < Math.abs(items[best].middle - eye)) best = i; });
     if (!picked) light(best);
-    // The room goes dark while a category title passes, then the light comes back up.
+    // Between categories the last drink goes out completely, then the title lights up alone,
+    // and the next drink only appears once the title has gone. DARK is the moment both are out.
+    const DARK = 0.28; // distance from the middle of the screen, in screens
     let near = 1;
-    for (const { middle } of titles) near = Math.min(near, Math.abs(middle - pos - view * 0.45) / (view * 0.5));
-    const glow = clamp((near - 0.35) / 0.55);
-    lamp.style.opacity = (0.12 + 0.88 * glow).toFixed(3);
-    words.style.opacity = glow.toFixed(3);
+    for (const title of titles) {
+      const off = (title.middle - pos) / view - 0.45;
+      near = Math.min(near, Math.abs(off));
+      const shown = ease(clamp((DARK - Math.abs(off)) / 0.16));
+      if (shown === 0 && title.shown === 0) continue;
+      title.shown = shown;
+      title.el.style.opacity = shown.toFixed(3);
+      // It drifts at half speed, so it seems to hang in the room while the list moves on.
+      if (!still) title.el.style.transform = `translate3d(0, ${(-off * view * 0.5).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * shown).toFixed(4)})`;
+    }
+    const glow = ease(clamp((near - DARK) / 0.14));
+    lamp.style.opacity = glow.toFixed(3);
+    lamp.classList.toggle('is-dark', glow === 0); // the next photo is swapped in unseen
   },
 );
 

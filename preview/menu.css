@@ -95,6 +95,7 @@ html:not(.spotlit) .spot { display: none; }
 .frame { opacity: 0; }
 .motion .frame { transition: opacity 0.55s ease; }
 .frame.is-on { opacity: 1; }
+.lamp.is-dark :is(.frame, .disc) { transition: none; }
 .light { position: absolute; inset: 0; background: radial-gradient(var(--beam), rgb(var(--glow) / 0.36), rgb(var(--glow) / 0.12) 56%, transparent); }
 .disc { position: absolute; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 10px var(--ink); background: var(--panel); }
 .disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, transparent 62%, rgb(11 10 8 / 0.5)); }
@@ -105,7 +106,7 @@ html:not(.spotlit) .spot { display: none; }
 .spot-words { position: absolute; text-align: center; text-wrap: balance; }
 .spot-words .facts { margin-top: 0.35em; color: var(--gold-light); }
 
-.spotlight .chapter-title { position: relative; z-index: 3; min-height: 72svh; }
+.spotlight .chapter-title { position: relative; z-index: 3; min-height: 84svh; background: radial-gradient(closest-side, rgb(94 56 20 / 0.42), transparent); }
 .spotlight .group { padding: 2.4rem 0 0.7rem; }
 .spotlight .item { position: relative; padding: clamp(12px, 2.1svh, 20px) 0; border-top: 1px solid rgb(136 112 35 / 0.28); }
 .spotlight .words { display: grid; grid-template-columns: 1fr auto; column-gap: 1.2rem; align-items: baseline; }
@@ -139,7 +140,7 @@ html:not(.spotlit) .spot { display: none; }
   .spot-words { left: 7vw; right: 7vw; top: calc(50% - var(--nav) / 2 - 3svh + var(--size) / 2 + clamp(14px, 3.4svh, 34px)); font-size: 1em; }
   .spotlit .item::before { right: calc(100% + 14px); width: clamp(20px, 3.4vw, 60px); }
   .spotlight .menu { padding: 0 var(--pad) 40svh 54vw; }
-  .spotlight .chapter-title { margin: 0 calc(-1 * var(--pad)) 0 -54vw; min-height: 84svh; }
+  .spotlight .chapter-title { margin: 0 calc(-1 * var(--pad)) 0 -54vw; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   .spotlit .spot { --size: 44svh; }
