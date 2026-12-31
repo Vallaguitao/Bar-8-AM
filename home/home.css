@@ -130,6 +130,7 @@ body > .switch {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: var(--ink); /* solid: it passes over the white map */
+  box-shadow: 0 2px var(--ink); /* hides a hairline of page text below the bar on Windows screens set to 125% or 150% */
   view-transition-name: route;
 }
 .route-line, .route-fill { position: absolute; top: 0; left: 0; width: 100%; height: 2px; }
