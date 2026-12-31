@@ -1,4 +1,4 @@
-/* Bar 8 AM - shared styles for the two homepage previews */
+/* Bar 8 AM - homepage styles. The other pages use styles.css */
 
 :root {
   --ink: #0b0a08;
@@ -142,7 +142,7 @@ a { color: inherit; }
 }
 
 /* Without motion there is no pinned story, so only the opening is shown */
-html:not(.motion) .caption:not(.opening, .behind), html:not(.motion) .scroll-cue { display: none; }
+html:not(.motion) .caption:not(.opening), html:not(.motion) .scroll-cue { display: none; }
 
 /* Opening moment: the light comes up, then the name appears */
 .motion .glow { animation: light 2.2s var(--out) both; }
@@ -202,7 +202,7 @@ html:not(.motion) .caption:not(.opening, .behind), html:not(.motion) .scroll-cue
 .drink h3 { font-family: var(--heading); font-weight: 600; font-size: clamp(1.8rem, 1.3rem + 2vw, 3.2rem); line-height: 1.15; }
 .drink .ja { color: var(--muted); font-size: 0.95em; margin-top: 0.3rem; }
 .drink .about { margin-top: 0.9rem; text-wrap: balance; }
-.drink .price { margin-top: 0.7rem; font-family: var(--heading); font-weight: 600; font-size: 1.5em; color: var(--gold); font-variant-numeric: lining-nums; }
+.drink .price { margin-top: 0.7rem; }
 
 .motion .reveal { opacity: 0; transition: opacity 0.9s var(--out); }
 .motion .reveal.is-in { opacity: 1; }
@@ -293,33 +293,17 @@ footer a { color: var(--gold-light); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ---------- Preview B: the 3D glass ---------- */
-.glass .stage { background: radial-gradient(ellipse 80% 65% at 50% 100%, #2b1a0b, var(--ink) 78%); }
-.glass canvas, .glass .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
-.glass canvas { opacity: 0; transition: opacity 0.8s; }
-.glass .is-3d canvas { opacity: 1; }
-.glass .poster { object-fit: contain; mix-blend-mode: screen; }
-/* The still image is only for visitors without 3D or with motion turned off */
-.motion .stage:not(.no-3d) .poster { display: none; }
-.glass .behind { inset: 0; display: grid; place-items: center; padding-bottom: 6svh; }
-.glass .behind .title { font-size: clamp(4.4rem, min(24vw, 46svh), 22rem); white-space: nowrap; }
-.glass .side .line { max-width: 9ch; }
-@media (orientation: landscape) {
-  .glass .opening { display: flex; justify-content: space-between; align-items: flex-start; text-align: left; bottom: clamp(20px, 6svh, 56px); }
-  .glass .side { bottom: auto; top: 50%; translate: 0 -50%; right: 50%; }
-}
-
-/* ---------- Preview C: photo and 3D combined ---------- */
+/* ---------- Story, 3D part ---------- */
 .motion .story.long { height: 900svh; }
-.combined .stage { background: radial-gradient(ellipse 80% 65% at 50% 100%, #2b1a0b, var(--ink) 78%); }
-.combined canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.combined .behind { inset: 0; display: grid; place-items: center; padding-bottom: 6svh; }
-.combined .behind .title { font-size: clamp(4.4rem, min(24vw, 46svh), 22rem); white-space: nowrap; animation: none; }
-.combined .price { font-family: var(--heading); font-weight: 600; font-size: 1.5em; color: var(--gold); font-variant-numeric: lining-nums; }
-.combined .finale { text-align: center; bottom: clamp(20px, 7svh, 72px); }
-.combined .finale p { max-width: none; }
-.combined .finale .quote { font-family: var(--heading); font-weight: 600; font-size: clamp(1.35rem, min(5.4vw, 6svh), 2.2rem); line-height: 1.25; }
-.combined .finale p + p { color: var(--muted); }
+.stage { background: radial-gradient(ellipse 80% 65% at 50% 100%, #2b1a0b, var(--ink) 78%); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.behind { inset: 0; display: grid; place-items: center; padding-bottom: 6svh; }
+.behind .title { font-size: clamp(4.4rem, min(24vw, 46svh), 22rem); white-space: nowrap; animation: none; }
+.price { font-family: var(--heading); font-weight: 600; font-size: 1.5em; color: var(--gold); font-variant-numeric: lining-nums; }
+.finale { text-align: center; bottom: clamp(20px, 7svh, 72px); }
+.finale p { max-width: none; }
+.finale .quote { font-family: var(--heading); font-weight: 600; font-size: clamp(1.35rem, min(5.4vw, 6svh), 2.2rem); line-height: 1.25; }
+.finale p + p { color: var(--muted); }
 
 .tag {
   position: absolute;
@@ -363,9 +347,9 @@ html:not(.motion) .tag, html:not(.motion) .progress { display: none; }
 }
 
 @media (orientation: landscape) {
-  .combined .side { bottom: auto; top: 50%; translate: 0 -50%; right: 52%; }
-  .combined .side .line { max-width: 9ch; }
-  .combined .behind { padding: 22svh 0 0; }
-  .combined .behind .title { font-size: clamp(4.4rem, min(24vw, 42svh), 22rem); }
-  .combined .finale { display: flex; justify-content: space-between; align-items: baseline; text-align: left; }
+  .side { bottom: auto; top: 50%; translate: 0 -50%; right: 52%; }
+  .side .line { max-width: 9ch; }
+  .behind { padding: 22svh 0 0; }
+  .behind .title { font-size: clamp(4.4rem, min(24vw, 42svh), 22rem); }
+  .finale { display: flex; justify-content: space-between; align-items: baseline; text-align: left; }
 }

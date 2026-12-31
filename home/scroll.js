@@ -1,4 +1,4 @@
-// Shared scroll engine for both previews.
+// Scroll engine for the homepage.
 // One smoothed scroll value drives every effect, and only transform/opacity change.
 
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

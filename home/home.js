@@ -32,7 +32,7 @@ if (!still) {
 
   if (with3D) {
     // The photo shows straight away while the 3D part loads behind it.
-    import('./combined-3d.js')
+    import('./drink-3d.js')
       .then(({ build }) => { glass = build(stage, canvas); })
       .catch((error) => {
         failed = true;

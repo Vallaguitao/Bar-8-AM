@@ -11,7 +11,7 @@ import { ease, span, clamp } from './scroll.js';
 const RIM = 3.5;
 const BOTTOM = 2.42;
 const FULL = 3.3;
-const bowl = bowlShape({ bottom: BOTTOM, rim: RIM, radius: 1.2, round: true });
+const bowl = bowlShape({ bottom: BOTTOM, rim: RIM, radius: 1.2 });
 const HALF_VIEW = Math.tan((15 * Math.PI) / 180); // half of the 30 degree lens
 
 // Where the glass sits in the photo (0 to 1), so the 3D glass can take its place exactly.

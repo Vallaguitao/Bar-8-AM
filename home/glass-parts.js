@@ -1,14 +1,14 @@
-// Building blocks for the 3D glass, shared by glass.js and combined.js.
+// Building blocks for the 3D glass, used by drink-3d.js.
 import {
   Points, LatheGeometry, BufferGeometry, BufferAttribute, Vector2, ShaderMaterial, CanvasTexture,
   SRGBColorSpace, DoubleSide, CustomBlending, AddEquation, OneFactor,
 } from './vendor/three.min.js';
 
-// A bowl described by its inner radius at each height. Preview B is a wide coupe, the combined page a rounder one.
-export function bowlShape({ bottom, rim, radius, round }) {
+// A round coupe bowl, described by its inner radius at each height.
+export function bowlShape({ bottom, rim, radius }) {
   const inner = (y) => {
     const t = Math.min(1, Math.max(0, (y - bottom) / (rim - bottom)));
-    return radius * (round ? Math.sqrt(1 - (1 - t) ** 2.2) : t ** 0.46);
+    return radius * Math.sqrt(1 - (1 - t) ** 2.2);
   };
   return { bottom, rim, radius, inner };
 }
