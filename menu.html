@@ -3,6 +3,8 @@
 <!-- To change a drink, edit its text or price here. Each one is an <li class="item">, with English and Japanese side by side. -->
 <head>
     <meta charset="UTF-8">
+    <!-- Security: the browser only runs and loads files from this site and Google Fonts. Anything new from outside (a map, a video, statistics) must be added here first. style-src-attr allows the glow colour written on each drink -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Bar 8 AM menu - cocktails, mocktails, whisky, beer, wine, champagne and food in Ōmiya, Japan. 大宮のバー Bar 8 AM のメニュー。カクテル、ウイスキー、ビール、ワイン、シャンパン、フード。">
     <meta property="og:type" content="website">
@@ -29,7 +31,7 @@
     <link rel="stylesheet" href="home/home.css">
     <link rel="stylesheet" href="menu/menu.css">
     <script src="home/language.js"></script>
-    <script>document.documentElement.classList.add('spotlit'); // before the list draws, so the small photos never flash</script>
+    <script src="menu/spotlit.js"></script>
     <script type="module" src="menu/menu.js"></script>
 </head>
 <body>
@@ -46,8 +48,8 @@
         <div class="track" aria-hidden="true">
             <div class="spot">
                 <div class="lamp">
-                    <div class="frame"><div class="light"></div><div class="disc"><img alt=""></div></div>
-                    <div class="frame"><div class="light"></div><div class="disc"><img alt=""></div></div>
+                    <div class="frame"><div class="light"></div><div class="disc"></div></div>
+                    <div class="frame"><div class="light"></div><div class="disc"></div></div>
                     <div class="spot-words"><p class="taste"></p><p class="facts"></p></div>
                 </div>
             </div>
@@ -198,8 +200,8 @@
                             <p class="facts"><span class="en" lang="en">About 13% · Long glass</span><span class="jp" lang="ja">約13% · ロング</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 125 79">
-                        <img src="images/menu/xyz.webp" alt="" width="825" height="1100" loading="lazy">
+                    <li class="item" style="--glow: 199 139 40">
+                        <img src="images/menu/xyz.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">XYZ</span></h4>
                             <p class="price">¥1,300</p>
@@ -274,8 +276,8 @@
                 </ul>
                 <h3 class="group"><span lang="en">Whisky and brandy</span> <span lang="ja">ウイスキー・ブランデー</span></h3>
                 <ul class="items">
-                    <li class="item" style="--glow: 199 145 54">
-                        <img src="images/menu/godfather.webp" alt="" width="900" height="836" loading="lazy">
+                    <li class="item" style="--glow: 199 117 40">
+                        <img src="images/menu/godfather.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Godfather</span> <span class="ja" lang="ja">ゴッドファザー</span></h4>
                             <p class="price">¥1,100</p>
@@ -386,8 +388,8 @@
                 </header>
                 <h3 class="group"><span lang="en">Alcohol-free cocktails</span> <span lang="ja">ノンアルコールカクテル</span></h3>
                 <ul class="items">
-                    <li class="item" style="--glow: 199 183 99; --at: 50% 50%">
-                        <img src="images/menu/cinderella.webp" alt="" width="733" height="1100" loading="lazy">
+                    <li class="item" style="--glow: 199 135 40">
+                        <img src="images/menu/cinderella.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Cinderella</span> <span class="ja" lang="ja">シンデレラ</span></h4>
                             <p class="price">¥900</p>
@@ -406,8 +408,8 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Long glass</span><span class="jp" lang="ja">ノンアルコール · ロング</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 110 73">
-                        <img src="images/menu/sunset-peach.webp" alt="" width="1100" height="732" loading="lazy">
+                    <li class="item" style="--glow: 199 123 61">
+                        <img src="images/menu/sunset-peach.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Sunset Peach</span> <span class="ja" lang="ja">サンセットピーチ</span></h4>
                             <p class="price">¥900</p>
@@ -416,8 +418,8 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Long glass</span><span class="jp" lang="ja">ノンアルコール · ロング</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 75 46">
-                        <img src="images/menu/virgin-sea-breeze.webp" alt="" width="733" height="1100" loading="lazy">
+                    <li class="item" style="--glow: 199 122 95">
+                        <img src="images/menu/virgin-sea-breeze.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Virgin Sea Breeze</span> <span class="ja" lang="ja">バージンシーブリーズ</span></h4>
                             <p class="price">¥900</p>
@@ -426,8 +428,8 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Long glass</span><span class="jp" lang="ja">ノンアルコール · ロング</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 136 49">
-                        <img src="images/menu/virgin-passion.webp" alt="" width="733" height="1100" loading="lazy">
+                    <li class="item" style="--glow: 199 134 40">
+                        <img src="images/menu/virgin-passion.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Virgin Passion</span> <span class="ja" lang="ja">バージンパッション</span></h4>
                             <p class="price">¥900</p>
@@ -439,7 +441,7 @@
                 </ul>
                 <h3 class="group"><span lang="en">Juice and soft drinks</span> <span lang="ja">ジュース・ソフトドリンク</span></h3>
                 <ul class="items">
-                    <li class="item" style="--glow: 199 158 40">
+                    <li class="item" style="--glow: 199 134 40">
                         <img src="images/menu/orange-juice.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Orange Juice</span> <span class="ja" lang="ja">オレンジジュース</span></h4>
@@ -449,7 +451,7 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 159 72">
+                    <li class="item" style="--glow: 199 146 40">
                         <img src="images/menu/pineapple-juice.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Pineapple Juice</span> <span class="ja" lang="ja">パイナップルジュース</span></h4>
@@ -459,8 +461,8 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 43 40">
-                        <img src="images/menu/cranberry-juice.webp" alt="" width="1100" height="733" loading="lazy">
+                    <li class="item" style="--glow: 199 121 40">
+                        <img src="images/menu/cranberry-juice.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Cranberry Juice</span> <span class="ja" lang="ja">クランベリージュース</span></h4>
                             <p class="price">¥500</p>
@@ -469,8 +471,8 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 89 46">
-                        <img src="images/menu/grapefruit-juice.webp" alt="" width="1100" height="733" loading="lazy">
+                    <li class="item" style="--glow: 199 116 40">
+                        <img src="images/menu/grapefruit-juice.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Grapefruit Juice</span> <span class="ja" lang="ja">グレープフルーツジュース</span></h4>
                             <p class="price">¥500</p>
@@ -479,7 +481,7 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 112 46">
+                    <li class="item" style="--glow: 199 131 40">
                         <img src="images/menu/coca-cola.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Coca-Cola</span> <span class="ja" lang="ja">コカ・コーラ</span></h4>
@@ -489,8 +491,8 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 168 99">
-                        <img src="images/menu/ginger-ale.webp" alt="" width="1100" height="733" loading="lazy">
+                    <li class="item" style="--glow: 199 136 40">
+                        <img src="images/menu/ginger-ale.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Ginger Ale</span> <span class="ja" lang="ja">ジンジャーエール</span></h4>
                             <p class="price">¥600</p>
@@ -499,7 +501,7 @@
                             <p class="facts"><span class="en" lang="en">No alcohol · Glass</span><span class="jp" lang="ja">ノンアルコール · グラス</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 212 175 55">
+                    <li class="item" style="--glow: 199 138 40">
                         <img src="images/menu/soda-water.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Soda Water</span> <span class="ja" lang="ja">ソーダウォーター</span></h4>
@@ -518,7 +520,7 @@
                 </header>
                 <h3 class="group"><span lang="en">Islay</span> <span lang="ja">アイラ</span></h3>
                 <ul class="items">
-                    <li class="item" style="--glow: 199 134 52">
+                    <li class="item" style="--glow: 199 136 40">
                         <img src="images/menu/ardbeg-10-years.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Ardbeg 10 Years</span> <span class="ja" lang="ja">アードベッグ10年</span></h4>
@@ -528,8 +530,8 @@
                             <p class="facts"><span class="en" lang="en">46% · Neat / Rocks / Highball</span><span class="jp" lang="ja">46% · シングル/ダブル/ロック</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 154 99; --at: 25% 50%">
-                        <img src="images/menu/laphroaig-10-years.webp" alt="" width="1100" height="740" loading="lazy">
+                    <li class="item" style="--glow: 199 123 40">
+                        <img src="images/menu/laphroaig-10-years.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Laphroaig 10 Years</span> <span class="ja" lang="ja">ラフロイグ10年</span></h4>
                             <p class="price">¥1,500</p>
@@ -538,7 +540,7 @@
                             <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 115 40">
+                    <li class="item" style="--glow: 199 126 40">
                         <img src="images/menu/lagavulin-16-years.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Lagavulin 16 Years</span> <span class="ja" lang="ja">ラガヴーリン16年</span></h4>
@@ -548,7 +550,7 @@
                             <p class="facts"><span class="en" lang="en">43% · Neat / Rocks / Highball</span><span class="jp" lang="ja">43% · シングル/ダブル/ロック</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 129 56">
+                    <li class="item" style="--glow: 199 125 40">
                         <img src="images/menu/bowmore-12-years.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h4 class="called"><span class="name" lang="en">Bowmore 12 Years</span> <span class="ja" lang="ja">ボウモア12年</span></h4>
@@ -698,8 +700,8 @@
                     <p lang="ja">ビール</p>
                 </header>
                 <ul class="items">
-                    <li class="item" style="--glow: 199 141 71; --at: 50% 50%">
-                        <img src="images/menu/premium-malts-draft.webp" alt="" width="1100" height="734" loading="lazy">
+                    <li class="item" style="--glow: 199 141 49">
+                        <img src="images/menu/premium-malts-draft.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Premium Malt's Draft</span> <span class="ja" lang="ja">プレミアムモルツ（生）</span></h3>
                             <p class="price">¥900</p>
@@ -708,8 +710,8 @@
                             <p class="facts"><span class="en" lang="en">5.5% · Tumbler / Pint</span><span class="jp" lang="ja">5.5% · タンブラー</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 131 49">
-                        <img src="images/menu/corona.webp" alt="" width="1100" height="734" loading="lazy">
+                    <li class="item" style="--glow: 199 130 40">
+                        <img src="images/menu/corona.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Corona</span> <span class="ja" lang="ja">コロナ</span></h3>
                             <p class="price">¥1,000</p>
@@ -718,8 +720,8 @@
                             <p class="facts"><span class="en" lang="en">4.5% · Bottle</span><span class="jp" lang="ja">4.5% · ボトル</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 137 199 40; --at: 80% 50%">
-                        <img src="images/menu/heineken.webp" alt="" width="734" height="1100" loading="lazy">
+                    <li class="item" style="--glow: 199 143 49">
+                        <img src="images/menu/heineken.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Heineken</span> <span class="ja" lang="ja">ハイネケン</span></h3>
                             <p class="price">¥1,000</p>
@@ -728,7 +730,7 @@
                             <p class="facts"><span class="en" lang="en">5% · Bottle</span><span class="jp" lang="ja">5% · ボトル</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 140 64">
+                    <li class="item" style="--glow: 199 118 40">
                         <img src="images/menu/san-miguel-light.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">San Miguel Light</span> <span class="ja" lang="ja">サンミゲライト</span></h3>
@@ -738,8 +740,8 @@
                             <p class="facts"><span class="en" lang="en">5% · Bottle</span><span class="jp" lang="ja">5% · ボトル</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 212 175 55">
-                        <img src="images/menu/asahi-super-dry.webp" alt="" width="1100" height="849" loading="lazy">
+                    <li class="item" style="--glow: 199 136 40">
+                        <img src="images/menu/asahi-super-dry.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Asahi Super Dry</span> <span class="ja" lang="ja">アサヒスーパードライ</span></h3>
                             <p class="price">¥1,000</p>
@@ -756,8 +758,8 @@
                     <p lang="ja">ワイン</p>
                 </header>
                 <ul class="items">
-                    <li class="item" style="--glow: 212 175 55; --at: 12% 50%">
-                        <img src="images/menu/red-wine-bottle.webp" alt="" width="1100" height="722" loading="lazy">
+                    <li class="item" style="--glow: 199 145 99">
+                        <img src="images/menu/red-wine-bottle.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Red Wine, Bottle</span> <span class="ja" lang="ja">赤ワイン（ボトル）</span></h3>
                             <p class="price">¥7,000</p>
@@ -766,7 +768,7 @@
                             <p class="facts"><span class="en" lang="en">Bottle</span><span class="jp" lang="ja">ボトル</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 119 58">
+                    <li class="item" style="--glow: 199 134 80">
                         <img src="images/menu/red-wine-glass.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Red Wine, Glass</span> <span class="ja" lang="ja">グラス赤ワイン</span></h3>
@@ -776,8 +778,8 @@
                             <p class="facts"><span class="en" lang="en">Glass</span><span class="jp" lang="ja">グラス</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 173 40">
-                        <img src="images/menu/white-wine-bottle.webp" alt="" width="660" height="1100" loading="lazy">
+                    <li class="item" style="--glow: 199 165 93">
+                        <img src="images/menu/white-wine-bottle.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">White Wine, Bottle</span> <span class="ja" lang="ja">白ワイン（ボトル）</span></h3>
                             <p class="price">¥7,000</p>
@@ -786,8 +788,8 @@
                             <p class="facts"><span class="en" lang="en">Bottle</span><span class="jp" lang="ja">ボトル</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 140 69">
-                        <img src="images/menu/white-wine-glass.webp" alt="" width="900" height="900" loading="lazy">
+                    <li class="item" style="--glow: 199 159 79">
+                        <img src="images/menu/white-wine-glass.webp" alt="" width="841" height="841" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">White Wine, Glass</span> <span class="ja" lang="ja">グラス白ワイン</span></h3>
                             <p class="price">¥1,100</p>
@@ -892,8 +894,8 @@
                     <p lang="ja">フード</p>
                 </header>
                 <ul class="items">
-                    <li class="item" style="--glow: 199 111 91">
-                        <img src="images/menu/raw-ham.webp" alt="" width="1100" height="734" loading="lazy">
+                    <li class="item" style="--glow: 199 128 48">
+                        <img src="images/menu/raw-ham.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Raw Ham</span> <span class="ja" lang="ja">生ハム</span></h3>
                             <p class="price">¥1,100</p>
@@ -902,8 +904,8 @@
                             <p class="facts"><span class="en" lang="en">Plate</span><span class="jp" lang="ja">一皿</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 128 59">
-                        <img src="images/menu/cheese-platter.webp" alt="" width="1100" height="734" loading="lazy">
+                    <li class="item" style="--glow: 199 128 48">
+                        <img src="images/menu/cheese-platter.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Cheese Platter</span> <span class="ja" lang="ja">チーズ盛り合わせ</span></h3>
                             <p class="price">¥1,100</p>
@@ -912,8 +914,8 @@
                             <p class="facts"><span class="en" lang="en">Platter</span><span class="jp" lang="ja">盛り合わせ</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 138 48">
-                        <img src="images/menu/dried-fruit.webp" alt="" width="880" height="1100" loading="lazy">
+                    <li class="item" style="--glow: 199 128 48">
+                        <img src="images/menu/dried-fruit.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Dried Fruit</span> <span class="ja" lang="ja">ドライフルーツ</span></h3>
                             <p class="price">¥1,100</p>
@@ -922,8 +924,8 @@
                             <p class="facts"><span class="en" lang="en">Plate</span><span class="jp" lang="ja">一皿</span></p>
                         </div>
                     </li>
-                    <li class="item" style="--glow: 199 107 55">
-                        <img src="images/menu/chefs-choice.webp" alt="" width="734" height="1100" loading="lazy">
+                    <li class="item" style="--glow: 199 128 48">
+                        <img src="images/menu/chefs-choice.webp" alt="" width="900" height="900" loading="lazy">
                         <div class="words">
                             <h3 class="called"><span class="name" lang="en">Chef's Choice</span> <span class="ja" lang="ja">おまかせ</span></h3>
                             <p class="price"><span class="en" lang="en">Ask us</span><span class="jp" lang="ja">お尋ねください</span></p>

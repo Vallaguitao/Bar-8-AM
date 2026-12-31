@@ -103,7 +103,7 @@ section:focus { outline: none; } /* sections only take focus after a navigation 
 .switch [aria-pressed="true"] { background: var(--gold); color: var(--ink); }
 html:not(.can-switch) .switch { visibility: hidden; } /* without JavaScript the page stays in English */
 
-body > .switch {
+header:not(.top) > .switch {
   position: absolute;
   z-index: 5;
   top: calc(clamp(0.75rem, 2.5svh, 1.75rem) + (clamp(3rem, 11svh, 4.6875rem) - 2.5rem) / 2); /* level with the logo */
@@ -403,6 +403,7 @@ html:not(.motion) .caption:not(.opening), html:not(.motion) .scroll-cue { displa
 .details div { display: grid; grid-template-columns: 5.5em 1fr; gap: 0.8rem; padding: 0.65rem 0; border-top: 1px solid rgb(136 112 35 / 0.45); }
 .details dt { color: var(--gold); font-weight: 700; }
 .details dd { font-variant-numeric: lining-nums; }
+.details address { font-style: normal; }
 .details a { display: inline-block; margin: -0.5rem 0; padding: 0.5rem 0; color: var(--gold-light); } /* a taller target for thumbs */
 .actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.8rem; }
 @media (min-width: 640px) and (orientation: landscape) {
@@ -477,3 +478,6 @@ html:not(.motion) .tag { display: none; }
   .finale { display: flex; justify-content: space-between; align-items: baseline; text-align: left; }
   :root:lang(ja) .finale .quote { max-width: 11em; } /* two lines, clear of the glass */
 }
+
+/* ---------- 404.html: the page for addresses that do not exist ---------- */
+.missing { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 1rem; padding: 6rem var(--pad); text-align: center; }

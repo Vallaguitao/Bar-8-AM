@@ -5,6 +5,7 @@ import { goldRoute } from '../home/nav.js';
 const spot = document.querySelector('.spot');
 const lamp = spot.querySelector('.lamp');
 const frames = [...spot.querySelectorAll('.frame')];
+for (const frame of frames) frame.querySelector('.disc').append(Object.assign(new Image(), { alt: '' }));
 const words = spot.querySelector('.spot-words');
 const items = [...document.querySelectorAll('.item')].map((el) => ({ el, photo: el.querySelector('img'), middle: 0 }));
 const titles = [...document.querySelectorAll('.chapter-title')].map((el) => ({ el, middle: 0 }));
