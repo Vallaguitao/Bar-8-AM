@@ -16,7 +16,7 @@ export function goldRoute(nav) {
     end = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     for (const stop of stops) {
       // Same landing point the browser uses for the link, including the CSS scroll margin.
-      const margin = parseFloat(getComputedStyle(stop.place).scrollMarginTop) || 0;
+      const margin = Number.parseFloat(getComputedStyle(stop.place).scrollMarginTop) || 0;
       stop.at = clamp(pageTop(stop.place) - margin, 0, end);
     }
   }

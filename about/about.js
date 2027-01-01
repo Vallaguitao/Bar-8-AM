@@ -45,7 +45,7 @@ if (!still) {
   const speak = captions(stage, 0.05);
   let place = null;
   window.addEventListener('resize', () => { place = null; });
-  document.fonts.ready.then(() => { place = null; });
+  void document.fonts.ready.then(() => { place = null; });
 
   scene(section, (p) => {
     place ??= shots(stage, words, document.querySelector('.top').offsetHeight);

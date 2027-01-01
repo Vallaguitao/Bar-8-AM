@@ -43,7 +43,7 @@
       settle();
       // Once more when that language's fonts have arrived, unless the reader has already scrolled on.
       const here = window.scrollY;
-      document.fonts.ready.then(() => { if (Math.abs(window.scrollY - here) < 2) settle(); });
+      void document.fonts.ready.then(() => { if (Math.abs(window.scrollY - here) < 2) settle(); });
       try { localStorage.setItem(KEY, language); } catch { /* storage is blocked: the switch still works */ }
     });
   });

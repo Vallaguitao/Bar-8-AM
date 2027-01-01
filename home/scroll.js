@@ -137,6 +137,6 @@ export function start() {
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
-  document.fonts?.ready.then(measure);
+  void document.fonts?.ready.then(measure);
   measure();
 }
